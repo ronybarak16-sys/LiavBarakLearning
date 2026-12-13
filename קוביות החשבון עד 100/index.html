@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>קוביות החשבון עד 100</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Illustrated background (inline SVG + CSS only) ===== -->
+  <div class="background" aria-hidden="true">
+
+    <!-- Rainbow: placed low, its ends are hidden behind the grass -->
+    <svg class="rainbow" viewBox="0 0 1000 500" preserveAspectRatio="none">
+      <g fill="none" stroke-width="26">
+        <path d="M 60 500 A 440 440 0 0 1 940 500" stroke="#F7A1A1"/>
+        <path d="M 86 500 A 414 414 0 0 1 914 500" stroke="#FFC98B"/>
+        <path d="M 112 500 A 388 388 0 0 1 888 500" stroke="#FFF09A"/>
+        <path d="M 138 500 A 362 362 0 0 1 862 500" stroke="#A8E0A0"/>
+        <path d="M 164 500 A 336 336 0 0 1 836 500" stroke="#9BD3F7"/>
+        <path d="M 190 500 A 310 310 0 0 1 810 500" stroke="#C3A8F0"/>
+      </g>
+    </svg>
+
+    <!-- Friendly sun -->
+    <svg class="sun" viewBox="0 0 200 200">
+      <g class="sun-rays" fill="#FFD54F">
+        <polygon points="100,0 110,30 90,30"/>
+        <polygon points="100,200 110,170 90,170"/>
+        <polygon points="0,100 30,90 30,110"/>
+        <polygon points="200,100 170,90 170,110"/>
+        <polygon points="29,29 52,44 44,52"/>
+        <polygon points="171,171 148,156 156,148"/>
+        <polygon points="171,29 156,52 148,44"/>
+        <polygon points="29,171 44,148 52,156"/>
+      </g>
+      <circle cx="100" cy="100" r="58" fill="#FFE066" stroke="#FFC233" stroke-width="5"/>
+      <circle cx="80" cy="92" r="6" fill="#6D4C41"/>
+      <circle cx="120" cy="92" r="6" fill="#6D4C41"/>
+      <circle cx="70" cy="112" r="8" fill="#FFAB91" opacity="0.7"/>
+      <circle cx="130" cy="112" r="8" fill="#FFAB91" opacity="0.7"/>
+      <path d="M82 116 Q100 134 118 116" fill="none" stroke="#6D4C41" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Fluffy drifting clouds -->
+    <div class="bg-cloud bc1"></div>
+    <div class="bg-cloud bc2"></div>
+    <div class="bg-cloud bc3"></div>
+    <div class="bg-cloud bc4"></div>
+
+    <!-- Grass, drawn on top of the rainbow -->
+    <svg class="grass" viewBox="0 0 1000 120" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8BD86B"/>
+          <stop offset="1" stop-color="#4CAF50"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 40 Q60 10 120 35 T250 30 T380 38 T500 25 T630 36 T760 24 T880 36 T1000 28 V120 H0 Z" fill="url(#grassGrad)"/>
+    </svg>
+
+    <!-- Flower shape, reused by script.js -->
+    <svg width="0" height="0" style="position:absolute">
+      <symbol id="flower" viewBox="0 0 40 60">
+        <path d="M20 30 Q22 45 20 60" stroke="#388E3C" stroke-width="3" fill="none"/>
+        <ellipse cx="13" cy="48" rx="6" ry="3" fill="#43A047" transform="rotate(-30 13 48)"/>
+        <circle cx="20" cy="9"  r="7"/>
+        <circle cx="30" cy="16" r="7"/>
+        <circle cx="27" cy="27" r="7"/>
+        <circle cx="13" cy="27" r="7"/>
+        <circle cx="10" cy="16" r="7"/>
+        <circle cx="20" cy="18" r="6" fill="#FFEB3B"/>
+      </symbol>
+    </svg>
+    <div class="flowers" id="flowers"></div>
+  </div>
+
+  <!-- Mute button, always visible -->
+  <button class="mute-btn" id="muteBtn" aria-label="השתקת צלילים">🔊</button>
+
+  <main class="app">
+
+    <!-- ===== Screen 1: welcome ===== -->
+    <section class="screen active" id="screen-welcome">
+      <div class="card welcome-card">
+        <h1 class="title">
+          <span class="title-text">קוביות החשבון עד <span dir="ltr">100</span></span>
+          <span class="title-emoji">🎲</span>
+        </h1>
+        <p class="instructions">הטילו את הקוביות, פתרו את התרגיל שיצא, וצברו כוכבים!</p>
+        <button class="btn btn-big btn-green" id="startBtn">התחל משחק</button>
+      </div>
+    </section>
+
+    <!-- ===== Screen 2: dice game ===== -->
+    <section class="screen" id="screen-game">
+      <div class="game-layout">
+
+        <header class="card top-bar">
+          <div class="round-pill">סיבוב <span dir="ltr" id="roundNum">1</span> מתוך <span dir="ltr">10</span></div>
+          <div class="star-meter" id="starMeter" aria-label="כוכבים"></div>
+          <div class="top-buttons">
+            <button class="btn btn-small btn-blue" id="newGameBtn">משחק חדש</button>
+            <button class="btn btn-small btn-purple" id="homeBtn">חזרה למסך הפתיחה</button>
+          </div>
+        </header>
+
+        <div class="card play-card">
+          <!-- The dice form a standard exercise, left to right -->
+          <div class="dice-row" dir="ltr" id="diceRow">
+            <div class="die die-a" data-kind="a"></div>
+            <div class="die die-op" data-kind="op"></div>
+            <div class="die die-b" data-kind="b"></div>
+          </div>
+
+          <button class="btn btn-big btn-orange" id="rollBtn">🎲 הטל קוביות</button>
+
+          <div class="exercise-row">
+            <div class="exercise" id="exercise"></div>
+            <button class="btn btn-small btn-yellow hint-btn" id="hintBtn" disabled>💡 רמז</button>
+          </div>
+
+          <div class="answers" id="answers"></div>
+
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Hint overlay (fits on screen, never pushes content) -->
+      <div class="hint-overlay" id="hintOverlay" hidden>
+        <div class="card hint-panel" role="dialog" aria-labelledby="hintTitle">
+          <h2 class="hint-title" id="hintTitle">💡 רמז</h2>
+          <div class="hint-body">
+            <ol class="hint-steps" id="hintSteps"></ol>
+            <div class="blocks" id="hintBlocks" dir="ltr" aria-hidden="true"></div>
+          </div>
+          <div class="hint-buttons">
+            <button class="btn btn-small btn-green" id="hintNextBtn">שלב הבא ⬅</button>
+            <button class="btn btn-small btn-blue" id="hintCloseBtn">סגור</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Screen 3: summary ===== -->
+    <section class="screen" id="screen-summary">
+      <div class="card summary-card">
+        <h2 class="summary-title" id="summaryMessage"></h2>
+        <div class="summary-stars" id="summaryStars"></div>
+        <p class="summary-line" id="summaryLine"></p>
+        <button class="btn btn-big btn-green" id="summaryNewBtn">משחק חדש</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

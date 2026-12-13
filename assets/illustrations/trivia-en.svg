@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+<defs>
+  <filter id="r" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="19" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="11" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.05" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+  <filter id="t" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="2" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<style>
+  .o{stroke:#5B4636;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+  .l{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  text{font-family:'Varela Round','Arial Rounded MT Bold',Arial,sans-serif;font-weight:700;fill:#4A3B5C;text-anchor:middle}
+  .he{font-family:'Noto Sans Hebrew','Arial Hebrew',Arial,sans-serif}
+  .en{font-family:Andika,'Century Gothic','Comic Sans MS',Arial,sans-serif}
+</style>
+<g filter="url(#r)"><path class="o" fill="#B5DFA0" d="M0.0 162 C43.199999999999996 143 72.0 138 120 139 S196.8 143 240.0 162 Z"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M43 150 l-2 -6 M47 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M69 150 l-2 -6 M73 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M95 150 l-2 -6 M99 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M121 150 l-2 -6 M125 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M147 150 l-2 -6 M151 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M173 150 l-2 -6 M177 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M199 150 l-2 -6 M203 150 l1 -7"/><path class="l" d="M18 150 Q20.0 142.5 18 135.0" stroke="#7DBA68" stroke-width="2.2"/><ellipse cx="22.0" cy="145.0" rx="3.6" ry="1.8" fill="#7DBA68" transform="rotate(-30 22.0 145.0)"/><circle cx="18.0" cy="130.6" r="3.6" fill="#F4A29A" stroke="#5B4636" stroke-width="1.2"/><circle cx="22.2" cy="133.6" r="3.6" fill="#F4A29A" stroke="#5B4636" stroke-width="1.2"/><circle cx="20.6" cy="138.6" r="3.6" fill="#F4A29A" stroke="#5B4636" stroke-width="1.2"/><circle cx="15.4" cy="138.6" r="3.6" fill="#F4A29A" stroke="#5B4636" stroke-width="1.2"/><circle cx="13.8" cy="133.6" r="3.6" fill="#F4A29A" stroke="#5B4636" stroke-width="1.2"/><circle cx="18" cy="135.0" r="2.6" fill="#F6C945" stroke="#5B4636" stroke-width="1"/><path class="l" d="M224 150 Q226.0 142.5 224 135.0" stroke="#7DBA68" stroke-width="2.2"/><ellipse cx="228.0" cy="145.0" rx="3.6" ry="1.8" fill="#7DBA68" transform="rotate(-30 228.0 145.0)"/><circle cx="224.0" cy="130.6" r="3.6" fill="#FBE38E" stroke="#5B4636" stroke-width="1.2"/><circle cx="228.2" cy="133.6" r="3.6" fill="#FBE38E" stroke="#5B4636" stroke-width="1.2"/><circle cx="226.6" cy="138.6" r="3.6" fill="#FBE38E" stroke="#5B4636" stroke-width="1.2"/><circle cx="221.4" cy="138.6" r="3.6" fill="#FBE38E" stroke="#5B4636" stroke-width="1.2"/><circle cx="219.8" cy="133.6" r="3.6" fill="#FBE38E" stroke="#5B4636" stroke-width="1.2"/><circle cx="224" cy="135.0" r="2.6" fill="#F6C945" stroke="#5B4636" stroke-width="1"/></g><g filter="url(#r)"><path class="o" fill="#A9D3F2" transform="translate(64 8)" d="M20 0 H92 Q112 0 112 20 V26 Q112 46 92 46 H47.04 L22.400000000000002 60 L29.12 46 H20 Q0 46 0 26 V20 Q0 0 20 0 Z"/><g transform="translate(198 32)"><path class="o" fill="#CDBDEB" d="M-12 -6h6l9-8v28l-9-8h-6z"/><path class="l" stroke="#5B4636" stroke-width="2.6" d="M8 -6q5 6 0 12 M14 -11q10 11 0 22"/></g><rect class="o" stroke-width="2" x="60" y="76" width="120" height="18" rx="9" fill="#FFFDF5"/><rect class="o" stroke-width="2" x="60" y="98" width="120" height="18" rx="9" fill="#B5DFA0"/><rect class="o" stroke-width="2" x="60" y="120" width="120" height="18" rx="9" fill="#FFFDF5"/></g><g filter="url(#t)"><text class="en" x="120" y="41" font-size="28">cat</text><g font-size="14"><text x="120" y="90">כלב</text><text x="120" y="112">חתול</text><text x="120" y="134">דג</text></g></g><g filter="url(#r)"><circle class="o" cx="46" cy="107" r="10" fill="#B5DFA0"/><path class="l" stroke="#5B4636" stroke-width="2.6" d="M41 107.5l3.5 3.5 6-7"/></g>
+</svg>

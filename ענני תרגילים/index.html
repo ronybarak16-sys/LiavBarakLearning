@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ענני תרגילים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Illustrated background (inline SVG + CSS only) ===== -->
+  <div class="background" aria-hidden="true">
+
+    <!-- Rainbow: placed low, its ends are hidden behind the grass -->
+    <svg class="rainbow" viewBox="0 0 1000 500" preserveAspectRatio="none">
+      <g fill="none" stroke-width="26">
+        <path d="M 60 500 A 440 440 0 0 1 940 500" stroke="#F7A1A1"/>
+        <path d="M 86 500 A 414 414 0 0 1 914 500" stroke="#FFC98B"/>
+        <path d="M 112 500 A 388 388 0 0 1 888 500" stroke="#FFF09A"/>
+        <path d="M 138 500 A 362 362 0 0 1 862 500" stroke="#A8E0A0"/>
+        <path d="M 164 500 A 336 336 0 0 1 836 500" stroke="#9BD3F7"/>
+        <path d="M 190 500 A 310 310 0 0 1 810 500" stroke="#C3A8F0"/>
+      </g>
+    </svg>
+
+    <!-- Friendly sun -->
+    <svg class="sun" viewBox="0 0 200 200">
+      <g class="sun-rays" fill="#FFD54F">
+        <polygon points="100,0 110,30 90,30"/>
+        <polygon points="100,200 110,170 90,170"/>
+        <polygon points="0,100 30,90 30,110"/>
+        <polygon points="200,100 170,90 170,110"/>
+        <polygon points="29,29 52,44 44,52"/>
+        <polygon points="171,171 148,156 156,148"/>
+        <polygon points="171,29 156,52 148,44"/>
+        <polygon points="29,171 44,148 52,156"/>
+      </g>
+      <circle cx="100" cy="100" r="58" fill="#FFE066" stroke="#FFC233" stroke-width="5"/>
+      <circle cx="80" cy="92" r="6" fill="#6D4C41"/>
+      <circle cx="120" cy="92" r="6" fill="#6D4C41"/>
+      <circle cx="70" cy="112" r="8" fill="#FFAB91" opacity="0.7"/>
+      <circle cx="130" cy="112" r="8" fill="#FFAB91" opacity="0.7"/>
+      <path d="M82 116 Q100 134 118 116" fill="none" stroke="#6D4C41" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Small, faint decorative clouds (never clickable) -->
+    <div class="bg-cloud bc1"></div>
+    <div class="bg-cloud bc2"></div>
+    <div class="bg-cloud bc3"></div>
+    <div class="bg-cloud bc4"></div>
+
+    <!-- Grass, drawn on top of the rainbow -->
+    <svg class="grass" viewBox="0 0 1000 120" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8BD86B"/>
+          <stop offset="1" stop-color="#4CAF50"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 40 Q60 10 120 35 T250 30 T380 38 T500 25 T630 36 T760 24 T880 36 T1000 28 V120 H0 Z" fill="url(#grassGrad)"/>
+    </svg>
+
+    <!-- Flower shape, reused by script.js -->
+    <svg width="0" height="0" style="position:absolute">
+      <symbol id="flower" viewBox="0 0 40 60">
+        <path d="M20 30 Q22 45 20 60" stroke="#388E3C" stroke-width="3" fill="none"/>
+        <ellipse cx="13" cy="48" rx="6" ry="3" fill="#43A047" transform="rotate(-30 13 48)"/>
+        <circle cx="20" cy="9"  r="7"/>
+        <circle cx="30" cy="16" r="7"/>
+        <circle cx="27" cy="27" r="7"/>
+        <circle cx="13" cy="27" r="7"/>
+        <circle cx="10" cy="16" r="7"/>
+        <circle cx="20" cy="18" r="6" fill="#FFEB3B"/>
+      </symbol>
+      <!-- Game cloud shape -->
+      <symbol id="cloudShape" viewBox="0 0 210 130">
+        <path d="M50 118 A28 28 0 0 1 40 64 A35 35 0 0 1 98 34 A40 40 0 0 1 168 52 A33 33 0 0 1 166 118 Z"/>
+      </symbol>
+    </svg>
+    <div class="flowers" id="flowers"></div>
+  </div>
+
+  <!-- Mute button, always visible -->
+  <button class="mute-btn" id="muteBtn" aria-label="השתקת צלילים">🔊</button>
+
+  <main class="app">
+
+    <!-- ===== Screen 1: start / settings ===== -->
+    <section class="screen active" id="screen-start">
+      <div class="card start-card">
+        <h1 class="title"><span class="title-text">ענני תרגילים</span> <span class="title-emoji">☁️</span></h1>
+        <p class="instructions">מצאו את כל העננים שהתוצאה שלהם שווה למספר המבוקש!</p>
+
+        <h2 class="setting-label">סוג התרגילים</h2>
+        <div class="options options-3" data-setting="type">
+          <button class="option" data-value="mult"><span class="option-icon">✖️</span><span>כפל בלבד</span></button>
+          <button class="option" data-value="div"><span class="option-icon">➗</span><span>חילוק בלבד</span></button>
+          <button class="option" data-value="mixed"><span class="option-icon">🔀</span><span>משולב – כפל וחילוק</span></button>
+        </div>
+
+        <h2 class="setting-label">כמות עננים</h2>
+        <div class="options options-2" data-setting="amount">
+          <button class="option" data-value="few"><span>מעט עננים</span><span class="option-sub" dir="ltr">(8–10)</span></button>
+          <button class="option" data-value="many"><span>הרבה עננים</span><span class="option-sub" dir="ltr">(12–15)</span></button>
+        </div>
+
+        <h2 class="setting-label">טווח המספרים</h2>
+        <div class="options options-2" data-setting="range">
+          <button class="option" data-value="36"><span>מספרים קטנים</span><span class="option-sub">(עד <span dir="ltr">36</span>)</span></button>
+          <button class="option" data-value="100"><span>מספרים גדולים</span><span class="option-sub">(עד <span dir="ltr">100</span>)</span></button>
+        </div>
+
+        <button class="toggle" id="hintToggle" role="switch" aria-checked="true">
+          <span class="toggle-track"><span class="toggle-knob"></span></span>
+          <span class="toggle-label">עזרה ורמזים 💡</span>
+        </button>
+
+        <button class="btn btn-big btn-start" id="startBtn">התחל לשחק</button>
+      </div>
+    </section>
+
+    <!-- ===== Screen 2: game ===== -->
+    <section class="screen" id="screen-game">
+      <div class="game-layout">
+
+        <header class="card top-bar">
+          <p class="target-line">
+            לחץ על כל העננים שהתוצאה שלהם היא
+            <span class="target-num" id="targetNum" dir="ltr">4</span>
+          </p>
+          <div class="top-row">
+            <div class="stats">
+              <span class="pill pill-progress" id="progressText"></span>
+              <span class="pill" id="roundText"></span>
+              <span class="pill" id="totalText"></span>
+            </div>
+            <div class="top-buttons">
+              <button class="btn btn-small btn-yellow" id="hintBtn">💡 רמז</button>
+              <button class="btn btn-small btn-blue" id="newGameBtn">משחק חדש</button>
+              <button class="btn btn-small btn-purple" id="settingsBtn">חזרה להגדרות</button>
+            </div>
+          </div>
+        </header>
+
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+
+        <div class="play-area" id="playArea"></div>
+      </div>
+
+      <!-- Round summary (shown when all matching clouds are found) -->
+      <div class="summary-overlay" id="summaryOverlay" hidden>
+        <div class="card summary-card">
+          <h2 class="summary-title">כל הכבוד! 🎉</h2>
+          <div class="summary-list" id="summaryList"></div>
+          <p class="summary-sentence" id="summarySentence"></p>
+          <p class="summary-hints" id="summaryHints"></p>
+          <button class="btn btn-big btn-start" id="nextRoundBtn">לסיבוב הבא</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

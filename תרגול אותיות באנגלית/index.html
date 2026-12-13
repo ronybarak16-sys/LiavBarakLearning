@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ABC – לומדים אותיות באנגלית</title>
+  <!-- גופנים: Varela Round לעברית, Andika לאותיות באנגלית (יש גופני גיבוי ב-CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Varela+Round&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== רקע מאויר (SVG + CSS) ===================== -->
+  <div class="scenery" aria-hidden="true">
+    <svg class="svg-defs" width="0" height="0">
+      <defs>
+        <symbol id="flower" viewBox="0 0 40 80">
+          <path d="M20 30 Q18 55 20 80" stroke="#3f9e3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M19 58 Q8 50 6 56 Q12 64 19 60 Z" fill="#4cb847"/>
+          <path d="M21 50 Q32 42 34 48 Q28 56 21 52 Z" fill="#4cb847"/>
+          <g fill="currentColor">
+            <circle cx="20" cy="10" r="8"/>
+            <circle cx="30" cy="18" r="8"/>
+            <circle cx="26" cy="29" r="8"/>
+            <circle cx="14" cy="29" r="8"/>
+            <circle cx="10" cy="18" r="8"/>
+          </g>
+          <circle cx="20" cy="20" r="6" fill="#ffd23f" stroke="#f0a500" stroke-width="1.5"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- שמש חייכנית -->
+    <svg class="sun" viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="sunGrad" cx="45%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#fff6a8"/>
+          <stop offset="70%" stop-color="#ffd93b"/>
+          <stop offset="100%" stop-color="#ffc21a"/>
+        </radialGradient>
+      </defs>
+      <g class="sun-rays" stroke="#ffcf33" stroke-width="10" stroke-linecap="round">
+        <line x1="100" y1="6" x2="100" y2="30"/>
+        <line x1="100" y1="6" x2="100" y2="30" transform="rotate(30 100 100)"/>
+        <line x1="100" y1="6" x2="100" y2="30" transform="rotate(60 100 100)"/>
+        <line x1="100" y1="6" x2="100" y2="30" transform="rotate(90 100 100)"/>
+        <line x1="100" y1="6" x2="100" y2="30" transform="rotate(120 100 100)"/>
+        <line x1="100" y1="6" x2="100" y2="30" transform="rotate(150 100 100)"/>
+        <line x1="100" y1="6" x2="100" y2="30" transform="rotate(180 100 100)"/>
+        <line x1="100" y1="6" x2="100" y2="30" transform="rotate(210 100 100)"/>
+        <line x1="100" y1="6" x2="100" y2="30" transform="rotate(240 100 100)"/>
+        <line x1="100" y1="6" x2="100" y2="30" transform="rotate(270 100 100)"/>
+        <line x1="100" y1="6" x2="100" y2="30" transform="rotate(300 100 100)"/>
+        <line x1="100" y1="6" x2="100" y2="30" transform="rotate(330 100 100)"/>
+      </g>
+      <circle cx="100" cy="100" r="58" fill="url(#sunGrad)"/>
+      <circle cx="74" cy="112" r="9" fill="#ff9e9e" opacity="0.55"/>
+      <circle cx="126" cy="112" r="9" fill="#ff9e9e" opacity="0.55"/>
+      <ellipse cx="82" cy="92" rx="6" ry="8" fill="#5a3a12"/>
+      <ellipse cx="118" cy="92" rx="6" ry="8" fill="#5a3a12"/>
+      <circle cx="84" cy="89" r="2" fill="#fff"/>
+      <circle cx="120" cy="89" r="2" fill="#fff"/>
+      <path d="M80 114 Q100 136 120 114" stroke="#5a3a12" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <!-- קשת בענן -->
+    <svg class="rainbow" viewBox="0 0 1000 520">
+      <g fill="none" stroke-width="34">
+        <path d="M40 520 A460 460 0 0 1 960 520" stroke="#ff8a8a"/>
+        <path d="M74 520 A426 426 0 0 1 926 520" stroke="#ffb36b"/>
+        <path d="M108 520 A392 392 0 0 1 892 520" stroke="#ffe36b"/>
+        <path d="M142 520 A358 358 0 0 1 858 520" stroke="#8fe08a"/>
+        <path d="M176 520 A324 324 0 0 1 824 520" stroke="#7cc8ff"/>
+        <path d="M210 520 A290 290 0 0 1 790 520" stroke="#9f9cff"/>
+        <path d="M244 520 A256 256 0 0 1 756 520" stroke="#d39cff"/>
+      </g>
+    </svg>
+
+    <!-- עננים נודדים -->
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="cloud cloud-5"></div>
+
+    <!-- דשא -->
+    <svg class="grass" viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0 70 Q180 20 360 60 T720 55 T1080 50 T1440 60 V200 H0 Z" fill="#7fd36b"/>
+      <path d="M0 110 Q200 70 420 100 T840 95 T1260 90 T1440 100 V200 H0 Z" fill="#5fbf4f"/>
+    </svg>
+
+    <!-- פרחים צבעוניים -->
+    <div class="flowers">
+      <svg class="flower" style="left:3%;  bottom:22%; color:#ff8fc8"><use href="#flower"/></svg>
+      <svg class="flower" style="left:11%; bottom:6%;  color:#ffd23f; --d:.6s"><use href="#flower"/></svg>
+      <svg class="flower" style="left:19%; bottom:30%; color:#b98cff; --d:1.2s"><use href="#flower"/></svg>
+      <svg class="flower" style="left:27%; bottom:10%; color:#ff6b6b; --d:.3s"><use href="#flower"/></svg>
+      <svg class="flower" style="left:36%; bottom:26%; color:#ff8fc8; --d:.9s"><use href="#flower"/></svg>
+      <svg class="flower" style="left:45%; bottom:4%;  color:#b98cff; --d:1.5s"><use href="#flower"/></svg>
+      <svg class="flower" style="left:54%; bottom:24%; color:#ffd23f; --d:.2s"><use href="#flower"/></svg>
+      <svg class="flower" style="left:62%; bottom:8%;  color:#ff6b6b; --d:1s"><use href="#flower"/></svg>
+      <svg class="flower" style="left:71%; bottom:28%; color:#ff8fc8; --d:.5s"><use href="#flower"/></svg>
+      <svg class="flower" style="left:79%; bottom:5%;  color:#ffd23f; --d:1.3s"><use href="#flower"/></svg>
+      <svg class="flower" style="left:87%; bottom:22%; color:#b98cff; --d:.7s"><use href="#flower"/></svg>
+      <svg class="flower" style="left:94%; bottom:7%;  color:#ff6b6b; --d:1.1s"><use href="#flower"/></svg>
+    </div>
+  </div>
+
+  <!-- כפתור השתקת אפקטים – תמיד גלוי -->
+  <button id="muteBtn" class="mute-btn" type="button" aria-label="השתקת צלילים" title="השתקת צלילים">🔊</button>
+
+  <main class="app">
+
+    <!-- ===================== מסך 1: הגדרות ===================== -->
+    <section id="screen-start" class="screen active">
+      <div class="card start-card">
+        <h1 class="game-title">
+          <span class="abc-logo en" dir="ltr"><span>A</span><span>B</span><span>C</span></span>
+          <span class="title-he">– לומדים אותיות באנגלית</span>
+        </h1>
+
+        <div class="settings-grid">
+          <!-- מצב תרגול -->
+          <div class="settings-col">
+            <h2 class="settings-label">🎯 מצב תרגול</h2>
+            <div class="mode-cards" role="radiogroup" aria-label="מצב תרגול">
+              <button class="mode-card" type="button" role="radio" data-mode="match">
+                <span class="mode-icon en" dir="ltr">Aa</span>
+                <span class="mode-text">התאמת אות גדולה לקטנה</span>
+              </button>
+              <button class="mode-card" type="button" role="radio" data-mode="phonics">
+                <span class="mode-icon" dir="ltr">🐱 <span class="en">_at</span></span>
+                <span class="mode-text">צליל ואות פותחת</span>
+              </button>
+              <button class="mode-card" type="button" role="radio" data-mode="confusing">
+                <span class="mode-icon" dir="ltr">🛏️</span>
+                <span class="mode-text">אותיות מבלבלות <bdi class="en" dir="ltr">b d p q</bdi></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-col">
+            <!-- טווח אותיות -->
+            <h2 class="settings-label">🔤 טווח אותיות</h2>
+            <div class="range-btns" role="radiogroup" aria-label="טווח אותיות">
+              <button class="range-btn" type="button" role="radio" data-range="all">כל האותיות <span class="nowrap">(<bdi dir="ltr" class="en">A–Z</bdi>)</span></button>
+              <button class="range-btn" type="button" role="radio" data-range="first">חצי ראשון <span class="nowrap">(<bdi dir="ltr" class="en">A–M</bdi>)</span></button>
+              <button class="range-btn" type="button" role="radio" data-range="second">חצי שני <span class="nowrap">(<bdi dir="ltr" class="en">N–Z</bdi>)</span></button>
+              <button class="range-btn" type="button" role="radio" data-range="confusing">אותיות מבלבלות <span class="nowrap">(<bdi dir="ltr" class="en">b, d, p, q</bdi>)</span></button>
+            </div>
+            <p id="rangeNote" class="range-note hidden">🔒 במצב הזה מתרגלים רק את <bdi dir="ltr" class="en">b, d, p, q</bdi></p>
+
+            <!-- עזרים -->
+            <h2 class="settings-label">🧰 עזרים</h2>
+            <div class="toggles">
+              <button id="toggleAbc" class="toggle" type="button" role="switch" aria-checked="true">
+                <span class="toggle-text">הצגת סרגל האלפבית <span class="nowrap">(<bdi dir="ltr" class="en">ABC</bdi>)</span></span>
+                <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+              </button>
+              <button id="toggleSpeech" class="toggle" type="button" role="switch" aria-checked="true">
+                <span class="toggle-text">הקראה קולית באנגלית 🔊</span>
+                <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+              </button>
+              <p id="voiceNote" class="voice-note hidden">לא נמצא קול באנגלית בדפדפן – משחקים בלי הקראה 🙂</p>
+            </div>
+          </div>
+        </div>
+
+        <button id="startBtn" class="btn btn-big btn-start" type="button">התחל לשחק 🎮</button>
+      </div>
+    </section>
+
+    <!-- ===================== מסך 2: תרגול ===================== -->
+    <section id="screen-game" class="screen">
+      <div class="card game-card">
+        <div class="game-top">
+          <div id="modeName" class="mode-name"></div>
+          <div class="top-btns">
+            <button id="newGameBtn" class="btn btn-small btn-new" type="button">משחק חדש 🔄</button>
+            <button id="backBtn" class="btn btn-small btn-back" type="button">חזרה להגדרות ⚙️</button>
+          </div>
+        </div>
+
+        <div class="progress-row">
+          <span id="progressText" class="progress-text"></span>
+          <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+          <span id="starsSoFar" class="stars-so-far"></span>
+        </div>
+
+        <div id="abcStrip" class="abc-strip en" dir="ltr" aria-hidden="true"></div>
+
+        <div class="prompt-row">
+          <div id="prompt" class="prompt"></div>
+          <button id="bedHintBtn" class="btn btn-small btn-hint hidden" type="button">רמז המיטה 🛏️ <span class="nowrap">(<bdi dir="ltr" class="en">bed</bdi>)</span></button>
+        </div>
+
+        <div id="itemArea" class="item-area"></div>
+
+        <div id="options" class="options" dir="ltr"></div>
+
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================== מסך 3: סיכום ===================== -->
+    <section id="screen-summary" class="screen">
+      <div class="card summary-card">
+        <div id="summaryStars" class="summary-stars"></div>
+        <h2 id="summaryTitle" class="summary-title"></h2>
+        <p id="summaryScore" class="summary-score"></p>
+        <div class="summary-btns">
+          <button id="summaryNewBtn" class="btn btn-big btn-start" type="button">משחק חדש 🔄</button>
+          <button id="summaryBackBtn" class="btn btn-big btn-back" type="button">חזרה להגדרות ⚙️</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== רמז המיטה (חלון קופץ) ===================== -->
+  <div id="hintOverlay" class="hint-overlay hidden" role="dialog" aria-modal="true" aria-label="רמז המיטה">
+    <div class="hint-card">
+      <p id="hintMessage" class="hint-message hidden"></p>
+      <svg class="bed-svg" viewBox="0 0 320 200" dir="ltr" role="img" aria-label="the word bed drawn as a bed">
+        <!-- צל על הרצפה -->
+        <ellipse cx="160" cy="186" rx="150" ry="8" fill="rgba(60,60,120,0.10)"/>
+        <!-- מזרן ושמיכה -->
+        <rect x="50" y="84" width="220" height="18" rx="9" fill="#ffe9a8" stroke="#f2c94c" stroke-width="3"/>
+        <path d="M120 84 Q118 66 140 64 L262 64 Q270 64 270 74 L270 84 Z" fill="#c9b8ff" stroke="#a48cf0" stroke-width="3"/>
+        <!-- כרית וילד ישן -->
+        <ellipse cx="88" cy="74" rx="30" ry="12" fill="#ffffff" stroke="#d8d0ff" stroke-width="3"/>
+        <circle cx="96" cy="58" r="15" fill="#ffd9b0" stroke="#e9b27c" stroke-width="2"/>
+        <path d="M88 57 q3 3 6 0 M100 57 q3 3 6 0" stroke="#5a3a12" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M93 65 q4 3 8 0" stroke="#e07a7a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <text x="120" y="38" font-size="18" fill="#7a6fd6" font-family="Andika, sans-serif">z</text>
+        <text x="132" y="26" font-size="22" fill="#7a6fd6" font-family="Andika, sans-serif">Z</text>
+        <!-- b = ראש המיטה (משמאל) -->
+        <line x1="40" y1="14" x2="40" y2="182" stroke="#4f8ff7" stroke-width="16" stroke-linecap="round"/>
+        <circle cx="78" cy="142" r="34" fill="none" stroke="#4f8ff7" stroke-width="16"/>
+        <!-- e = המזרן באמצע -->
+        <text x="160" y="176" font-size="104" text-anchor="middle" fill="#3fb36b" font-family="Andika, 'Century Gothic', sans-serif" font-weight="700">e</text>
+        <!-- d = סוף המיטה (מימין) -->
+        <line x1="280" y1="40" x2="280" y2="182" stroke="#ff8a5c" stroke-width="16" stroke-linecap="round"/>
+        <circle cx="242" cy="142" r="34" fill="none" stroke="#ff8a5c" stroke-width="16"/>
+      </svg>
+      <div class="bed-word en" dir="ltr"><span class="bw-b">b</span><span class="bw-e">e</span><span class="bw-d">d</span></div>
+      <p class="hint-text">
+        הקו של <bdi dir="ltr" class="en c-b">b</bdi> הוא ראש המיטה (משמאל),
+        הקו של <bdi dir="ltr" class="en c-d">d</bdi> הוא סוף המיטה (מימין),
+        ו־<bdi dir="ltr" class="en c-e">e</bdi> הוא המזרן באמצע.
+      </p>
+      <p class="hint-tip">
+        <span class="nowrap"><bdi dir="ltr" class="en">b, p</bdi> – העיגול בצד ימין</span>
+        <span class="nowrap"><bdi dir="ltr" class="en">d, q</bdi> – העיגול בצד שמאל</span>
+        <span class="nowrap"><bdi dir="ltr" class="en">p, q</bdi> – הקו יורד למטה</span>
+      </p>
+      <button id="hintCloseBtn" class="btn btn-small btn-start" type="button">הבנתי 👍</button>
+    </div>
+  </div>
+
+  <!-- שכבת קונפטי -->
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <script src="words.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

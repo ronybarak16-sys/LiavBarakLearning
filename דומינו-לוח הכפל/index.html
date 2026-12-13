@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>דומינו לוח הכפל</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Illustrated background (inline SVG + CSS) ===== -->
+  <div id="background" aria-hidden="true">
+    <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff7b0"/>
+          <stop offset="60%" stop-color="#ffe14d"/>
+          <stop offset="100%" stop-color="#ffc93c"/>
+        </radialGradient>
+        <!-- Flower: petals use currentColor so each <use> can get its own color -->
+        <symbol id="flower" viewBox="-30 -30 60 110" overflow="visible">
+          <path d="M0 10 Q 4 45 0 80" stroke="#3f9b3a" stroke-width="4" fill="none"/>
+          <ellipse cx="9" cy="48" rx="9" ry="4" fill="#4caf50" transform="rotate(-30 9 48)"/>
+          <g fill="currentColor">
+            <circle cx="0" cy="-14" r="10"/>
+            <circle cx="13" cy="-4" r="10"/>
+            <circle cx="8" cy="12" r="10"/>
+            <circle cx="-8" cy="12" r="10"/>
+            <circle cx="-13" cy="-4" r="10"/>
+          </g>
+          <circle cx="0" cy="0" r="8" fill="#ffd93b"/>
+        </symbol>
+      </defs>
+
+      <!-- Sun -->
+      <g class="sun" transform="translate(1270 140)">
+        <g class="sun-rays" stroke="#ffd23f" stroke-width="10" stroke-linecap="round">
+          <line x1="0" y1="-85" x2="0" y2="-115"/>
+          <line x1="0" y1="85" x2="0" y2="115"/>
+          <line x1="-85" y1="0" x2="-115" y2="0"/>
+          <line x1="85" y1="0" x2="115" y2="0"/>
+          <line x1="60" y1="60" x2="81" y2="81"/>
+          <line x1="-60" y1="60" x2="-81" y2="81"/>
+          <line x1="60" y1="-60" x2="81" y2="-81"/>
+          <line x1="-60" y1="-60" x2="-81" y2="-81"/>
+        </g>
+        <circle r="68" fill="url(#sunGlow)"/>
+        <circle cx="-22" cy="-10" r="7" fill="#7a5200"/>
+        <circle cx="22" cy="-10" r="7" fill="#7a5200"/>
+        <path d="M-26 16 Q 0 40 26 16" stroke="#7a5200" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="-38" cy="12" r="8" fill="#ff9f80" opacity=".6"/>
+        <circle cx="38" cy="12" r="8" fill="#ff9f80" opacity=".6"/>
+      </g>
+
+      <!-- Rainbow -->
+      <g class="rainbow" fill="none" stroke-width="24" opacity=".55">
+        <path d="M 260 760 A 460 460 0 0 1 1180 760" stroke="#ff6b6b"/>
+        <path d="M 284 760 A 436 436 0 0 1 1156 760" stroke="#ffa94d"/>
+        <path d="M 308 760 A 412 412 0 0 1 1132 760" stroke="#ffe066"/>
+        <path d="M 332 760 A 388 388 0 0 1 1108 760" stroke="#69db7c"/>
+        <path d="M 356 760 A 364 364 0 0 1 1084 760" stroke="#4dabf7"/>
+        <path d="M 380 760 A 340 340 0 0 1 1060 760" stroke="#748ffc"/>
+        <path d="M 404 760 A 316 316 0 0 1 1036 760" stroke="#da77f2"/>
+      </g>
+
+      <!-- Grass hills -->
+      <path d="M0 760 Q 240 690 480 745 T 960 735 T 1440 730 L1440 900 L0 900 Z" fill="#7bd35a"/>
+      <path d="M0 800 Q 300 750 620 800 T 1440 785 L1440 900 L0 900 Z" fill="#5cbf3f"/>
+      <path d="M0 850 Q 360 815 760 850 T 1440 845 L1440 900 L0 900 Z" fill="#48a832"/>
+
+      <!-- Flowers -->
+      <use href="#flower" x="60" y="770" width="60" height="110" style="color:#ff6fa8"/>
+      <use href="#flower" x="170" y="800" width="50" height="90" style="color:#b388ff"/>
+      <use href="#flower" x="290" y="780" width="60" height="110" style="color:#ff8a65"/>
+      <use href="#flower" x="430" y="815" width="48" height="85" style="color:#ffffff"/>
+      <use href="#flower" x="560" y="790" width="58" height="105" style="color:#ff5c8a"/>
+      <use href="#flower" x="700" y="820" width="46" height="80" style="color:#64b5f6"/>
+      <use href="#flower" x="830" y="785" width="60" height="110" style="color:#ffb74d"/>
+      <use href="#flower" x="960" y="810" width="50" height="90" style="color:#e57bff"/>
+      <use href="#flower" x="1090" y="790" width="58" height="105" style="color:#ff7979"/>
+      <use href="#flower" x="1220" y="815" width="48" height="85" style="color:#fff176"/>
+      <use href="#flower" x="1340" y="780" width="60" height="110" style="color:#80deea"/>
+    </svg>
+
+    <!-- Drifting clouds -->
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+  </div>
+
+  <!-- ===== Screen 1: Start ===== -->
+  <section id="start-screen" class="screen active">
+    <div class="start-card">
+      <h1 class="title">
+        <span class="t1">דומינו</span>
+        <span class="t2">לוח הכפל</span>
+      </h1>
+      <div class="demo-dominoes" aria-hidden="true">
+        <div class="domino color-1"><div class="half"><span class="start-mark">⭐</span></div><div class="half"><span class="exercise" dir="ltr">7 × 8</span></div></div>
+        <div class="domino color-4"><div class="half"><span class="answer">56</span></div><div class="half"><span class="exercise" dir="ltr">3 × 4</span></div></div>
+      </div>
+      <p class="instructions">גרור כל אבן למקום הנכון: התוצאה צריכה להתאים לתרגיל!</p>
+      <button id="start-btn" class="btn btn-big">התחל לשחק ▶</button>
+    </div>
+  </section>
+
+  <!-- ===== Screen 2: Game ===== -->
+  <section id="game-screen" class="screen">
+    <header class="top-bar">
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">אבנים</span>
+          <span class="stat-value" dir="ltr"><span id="placed-count">0</span> / 14</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">ניסיונות</span>
+          <span class="stat-value" id="attempt-count">0</span>
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
+      <div class="actions">
+        <button id="mute-btn" class="btn btn-icon" aria-label="השתק צלילים" title="צלילים">🔊</button>
+        <button id="new-game-btn" class="btn btn-small">משחק חדש 🔄</button>
+      </div>
+    </header>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <main class="game-area">
+      <section class="panel board-panel">
+        <h2 class="panel-title">שרשרת הדומינו</h2>
+        <div id="board" class="board"></div>
+      </section>
+
+      <section class="panel stock-panel">
+        <h2 class="panel-title">האבנים שלך</h2>
+        <div id="stock" class="stock"></div>
+      </section>
+    </main>
+  </section>
+
+  <!-- ===== Win popup ===== -->
+  <div id="win-overlay" class="overlay" hidden>
+    <div class="win-card">
+      <div class="win-emoji">🏆</div>
+      <h2 class="win-title">ניצחת! 🎉</h2>
+      <p class="win-text">השלמת את כל שרשרת הדומינו!</p>
+      <p class="win-stats" id="win-stats"></p>
+      <button id="win-new-game-btn" class="btn btn-big">משחק חדש 🔄</button>
+    </div>
+  </div>
+
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

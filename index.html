@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ליאב ברק - הוראה מתקנת</title>
+  <meta name="description" content="ליאב ברק - הוראה מתקנת וחינוך מיוחד. משחקי למידה לילדים: לומדים חשבון, אנגלית וניקוד דרך משחק.">
+  <meta name="theme-color" content="#BFE2F6">
+
+  <!-- Open Graph – תצוגה מקדימה בוואטסאפ ובפייסבוק.
+       אחרי העלאה לאתר: מומלץ להחליף את og:image בכתובת מלאה
+       (למשל https://example.github.io/games/assets/og-image.png), כי וואטסאפ לא תמיד מבין נתיב יחסי. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:title" content="ליאב ברק - הוראה מתקנת">
+  <meta property="og:description" content="משחקי למידה לילדים – לומדים חשבון, אנגלית וניקוד דרך משחק 🌈">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ליאב ברק - הוראה מתקנת: קשת, עננים ומשחקי למידה">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@600;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#games">דילוג לרשימת המשחקים</a>
+
+  <!-- ===== הגדרות SVG משותפות: פילטר "ציור ידני", ענן, פרח, דשא ===== -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <!-- קו רועד + מרקם של צבע פסטל/עפרון -->
+      <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="w"/>
+        <feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="9" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2 1.95" result="m"/>
+        <feComposite in="d" in2="m" operator="in"/>
+      </filter>
+      <filter id="rough-soft" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="6" result="w"/>
+        <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+
+      <symbol id="cloud" viewBox="0 0 200 92">
+        <path d="M34 82 C12 84 6 60 26 52 C20 32 46 20 62 32 C70 10 106 8 116 28 C128 14 158 18 160 38 C184 34 198 56 184 68 C192 82 176 90 160 84 C130 90 70 90 34 82 Z"
+              fill="#fff" stroke="#9DB6CB" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M48 70 C70 76 120 76 150 70" fill="none" stroke="#DCEAF4" stroke-width="5" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- פרח: עלי הכותרת בצבע currentColor -->
+      <symbol id="flower" viewBox="0 0 40 72">
+        <path d="M20 72 Q24 50 20 26" fill="none" stroke="#6FAE5B" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="27" cy="52" rx="7" ry="3.4" fill="#86C26F" stroke="#5B4636" stroke-width="1.2" transform="rotate(-32 27 52)"/>
+        <ellipse cx="14" cy="60" rx="6" ry="3" fill="#86C26F" stroke="#5B4636" stroke-width="1.2" transform="rotate(30 14 60)"/>
+        <g fill="currentColor" stroke="#5B4636" stroke-width="1.4">
+          <circle cx="20" cy="9.5" r="7"/>
+          <circle cx="28.1" cy="15.4" r="7"/>
+          <circle cx="25" cy="24.9" r="7"/>
+          <circle cx="15" cy="24.9" r="7"/>
+          <circle cx="11.9" cy="15.4" r="7"/>
+        </g>
+        <circle cx="20" cy="18" r="5" fill="#F6C945" stroke="#5B4636" stroke-width="1.2"/>
+      </symbol>
+
+      <symbol id="tuft" viewBox="0 0 80 30">
+        <path d="M6 30 Q8 16 4 8 M14 30 Q14 14 18 4 M22 30 Q24 20 30 12 M36 30 Q34 16 38 2 M46 30 Q48 18 44 8 M56 30 Q56 16 62 6 M66 30 Q68 20 74 14"
+              fill="none" stroke="#6FAE5B" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== שמיים: עננים שנעים לאט (דקורטיבי) ===== -->
+  <div class="sky" aria-hidden="true">
+    <svg class="cloud c1" viewBox="0 0 200 92"><use href="#cloud"/></svg>
+    <svg class="cloud c2" viewBox="0 0 200 92"><use href="#cloud"/></svg>
+    <svg class="cloud c3" viewBox="0 0 200 92"><use href="#cloud"/></svg>
+    <svg class="cloud c4" viewBox="0 0 200 92"><use href="#cloud"/></svg>
+    <svg class="cloud c5" viewBox="0 0 200 92"><use href="#cloud"/></svg>
+    <svg class="cloud c6" viewBox="0 0 200 92"><use href="#cloud"/></svg>
+  </div>
+
+  <!-- ===== כותרת עם קשת ===== -->
+  <header class="hero">
+    <div class="hero-art">
+      <!-- קשת שטוחה מעט (רוחב גדול מגובה), והעננים יושבים על רגליה ומסתירים את הקצוות -->
+      <svg class="rainbow" viewBox="0 0 800 395" aria-hidden="true" focusable="false">
+        <g filter="url(#rough)" fill="none" stroke-width="30">
+          <path d="M30 350 V320 A370 300 0 0 1 770 320 V350" stroke="#F3A29B"/>
+          <path d="M62 350 V320 A338 272 0 0 1 738 320 V350" stroke="#F8C38D"/>
+          <path d="M94 350 V320 A306 244 0 0 1 706 320 V350" stroke="#FAE08F"/>
+          <path d="M126 350 V320 A274 216 0 0 1 674 320 V350" stroke="#B9E0A5"/>
+          <path d="M158 350 V320 A242 188 0 0 1 642 320 V350" stroke="#A8D2F1"/>
+          <path d="M190 350 V320 A210 160 0 0 1 610 320 V350" stroke="#CDBDEB"/>
+        </g>
+        <g filter="url(#rough-soft)">
+          <use href="#cloud" x="-24" y="262" width="280" height="129"/>
+          <use href="#cloud" x="544" y="262" width="280" height="129"/>
+        </g>
+      </svg>
+
+      <h1 class="hero-title">
+        <span class="t-name">ליאב ברק</span><span class="sr-only"> - </span>
+        <span class="t-role">הוראה מתקנת</span>
+      </h1>
+    </div>
+    <p class="hero-sub">משחקי למידה בחשבון, אנגלית וניקוד – לומדים דרך משחק</p>
+  </header>
+
+  <main id="games" class="main" tabindex="-1">
+    <nav class="filters" aria-label="סינון משחקים לפי נושא">
+      <div class="filters-row" id="filters" role="group" aria-label="נושא">
+        <!-- הכפתורים נוצרים ב-script.js לפי רשימת הנושאים -->
+      </div>
+    </nav>
+
+    <p class="sr-only" id="results-status" role="status" aria-live="polite"></p>
+
+    <ul class="grid" id="grid">
+      <!-- הכרטיסים נוצרים ב-script.js מתוך המערך GAMES -->
+    </ul>
+
+    <noscript>
+      <p class="noscript">כדי לראות את המשחקים צריך להפעיל JavaScript בדפדפן.</p>
+    </noscript>
+  </main>
+
+  <!-- ===== פוטר על הדשא ===== -->
+  <footer class="footer">
+    <div class="hills" aria-hidden="true">
+      <svg class="hills-svg" viewBox="0 0 1440 240" preserveAspectRatio="none" focusable="false">
+        <g filter="url(#rough-soft)" stroke="#5B4636" stroke-opacity=".45" stroke-width="2.5" stroke-linejoin="round">
+          <path vector-effect="non-scaling-stroke" fill="#D3ECBE" d="M-20 118 C220 58 470 66 720 108 S1200 52 1460 96 V260 H-20Z"/>
+          <path vector-effect="non-scaling-stroke" fill="#B8E0A2" d="M-20 160 C300 104 560 118 830 150 S1250 112 1460 146 V260 H-20Z"/>
+          <path vector-effect="non-scaling-stroke" fill="#9CD186" d="M-20 202 C360 168 700 176 1000 194 S1320 176 1460 188 V260 H-20Z"/>
+        </g>
+      </svg>
+      <svg class="tuft" style="--x: 6%;  --y: 30%"  viewBox="0 0 80 30"><use href="#tuft"/></svg>
+      <svg class="tuft" style="--x: 38%; --y: 22%"  viewBox="0 0 80 30"><use href="#tuft"/></svg>
+      <svg class="tuft" style="--x: 70%; --y: 34%"  viewBox="0 0 80 30"><use href="#tuft"/></svg>
+      <svg class="flw" style="--x: 3%;  --y: 12%; --s: 1;    color: #F3A29B" viewBox="0 0 40 72"><use href="#flower"/></svg>
+      <svg class="flw" style="--x: 12%; --y: 34%; --s: .8;   color: #FAE08F" viewBox="0 0 40 72"><use href="#flower"/></svg>
+      <svg class="flw" style="--x: 22%; --y: 6%;  --s: 1.1;  color: #CDBDEB" viewBox="0 0 40 72"><use href="#flower"/></svg>
+      <svg class="flw" style="--x: 31%; --y: 40%; --s: .7;   color: #F7B8CF" viewBox="0 0 40 72"><use href="#flower"/></svg>
+      <svg class="flw" style="--x: 46%; --y: 14%; --s: .9;   color: #A8D2F1" viewBox="0 0 40 72"><use href="#flower"/></svg>
+      <svg class="flw" style="--x: 57%; --y: 38%; --s: .75;  color: #F8C38D" viewBox="0 0 40 72"><use href="#flower"/></svg>
+      <svg class="flw" style="--x: 66%; --y: 8%;  --s: 1.05; color: #F3A29B" viewBox="0 0 40 72"><use href="#flower"/></svg>
+      <svg class="flw" style="--x: 78%; --y: 30%; --s: .85;  color: #CDBDEB" viewBox="0 0 40 72"><use href="#flower"/></svg>
+      <svg class="flw" style="--x: 88%; --y: 10%; --s: 1;    color: #FAE08F" viewBox="0 0 40 72"><use href="#flower"/></svg>
+      <svg class="flw" style="--x: 95%; --y: 36%; --s: .7;   color: #A8D2F1" viewBox="0 0 40 72"><use href="#flower"/></svg>
+    </div>
+    <div class="footer-ground">
+      <p>© <span id="year">2026</span> כל הזכויות שמורות | פיתוח ותכנות: רוני שלהבת</p>
+      <p class="footer-contact">ליצירת קשר: <a href="mailto:Ronybarak16@Gmail.com" dir="ltr">Ronybarak16@Gmail.com</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>טריוויה – אוצר מילים באנגלית</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Varela+Round&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Illustrated background (fixed behind every screen) ===== -->
+  <div class="scene" aria-hidden="true">
+    <svg class="rainbow" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMax meet">
+      <g fill="none" stroke-width="30" stroke-linecap="round">
+        <path d="M 40 520 A 460 460 0 0 1 960 520" stroke="#ff9aa2"/>
+        <path d="M 70 520 A 430 430 0 0 1 930 520" stroke="#ffc48a"/>
+        <path d="M 100 520 A 400 400 0 0 1 900 520" stroke="#fff08a"/>
+        <path d="M 130 520 A 370 370 0 0 1 870 520" stroke="#a8e6a1"/>
+        <path d="M 160 520 A 340 340 0 0 1 840 520" stroke="#9fd3ff"/>
+        <path d="M 190 520 A 310 310 0 0 1 810 520" stroke="#c7b3ff"/>
+      </g>
+    </svg>
+
+    <svg class="sun" viewBox="0 0 200 200">
+      <g class="sun-rays" stroke="#ffcf33" stroke-width="10" stroke-linecap="round">
+        <line x1="100" y1="8" x2="100" y2="34"/><line x1="100" y1="166" x2="100" y2="192"/>
+        <line x1="8" y1="100" x2="34" y2="100"/><line x1="166" y1="100" x2="192" y2="100"/>
+        <line x1="35" y1="35" x2="53" y2="53"/><line x1="147" y1="147" x2="165" y2="165"/>
+        <line x1="165" y1="35" x2="147" y2="53"/><line x1="53" y1="147" x2="35" y2="165"/>
+      </g>
+      <circle cx="100" cy="100" r="56" fill="#ffe14d" stroke="#ffc933" stroke-width="5"/>
+      <circle cx="80" cy="92" r="6" fill="#6b4a1f"/>
+      <circle cx="120" cy="92" r="6" fill="#6b4a1f"/>
+      <circle cx="70" cy="112" r="8" fill="#ffb3a7" opacity=".8"/>
+      <circle cx="130" cy="112" r="8" fill="#ffb3a7" opacity=".8"/>
+      <path d="M 82 115 Q 100 132 118 115" fill="none" stroke="#6b4a1f" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+
+    <svg class="grass" viewBox="0 0 1200 160" preserveAspectRatio="none">
+      <path d="M0 60 Q 150 10 300 50 T 600 45 T 900 40 T 1200 50 V160 H0 Z" fill="#8fdc6f"/>
+      <path d="M0 95 Q 200 55 400 90 T 800 85 T 1200 80 V160 H0 Z" fill="#6cc552"/>
+    </svg>
+
+    <svg width="0" height="0" style="position:absolute">
+      <symbol id="flower" viewBox="0 0 40 60">
+        <path d="M20 30 V60" stroke="#3f9a3a" stroke-width="3"/>
+        <path d="M20 48 Q 10 40 6 46 Q 12 52 20 50" fill="#4fb548"/>
+        <g fill="currentColor">
+          <circle cx="20" cy="10" r="8"/><circle cx="30" cy="18" r="8"/><circle cx="27" cy="30" r="8"/>
+          <circle cx="13" cy="30" r="8"/><circle cx="10" cy="18" r="8"/>
+        </g>
+        <circle cx="20" cy="21" r="6" fill="#ffd23f"/>
+      </symbol>
+    </svg>
+    <div class="flowers">
+      <svg class="flower" style="--x:3%;--s:1;color:#ff8fc7"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:11%;--s:.8;color:#ffd84d"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:19%;--s:1.1;color:#b48cff"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:28%;--s:.85;color:#ff7b7b"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:37%;--s:1;color:#ff8fc7"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:46%;--s:.75;color:#ffd84d"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:55%;--s:1.05;color:#ff7b7b"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:64%;--s:.9;color:#b48cff"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:73%;--s:1;color:#ffd84d"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:82%;--s:.8;color:#ff8fc7"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:91%;--s:1.1;color:#ff7b7b"><use href="#flower"/></svg>
+    </div>
+  </div>
+
+  <!-- Sound-effects mute button (always visible) -->
+  <button type="button" id="muteBtn" class="mute-btn" aria-label="השתק צלילים" aria-pressed="false">🔊</button>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <main id="app">
+
+    <!-- ===== Screen 1: settings ===== -->
+    <section id="settingsScreen" class="screen">
+      <div class="card settings-card">
+        <h1 class="title">טריוויה – אוצר מילים באנגלית</h1>
+
+        <div class="settings-grid">
+          <div class="settings-col">
+            <div class="setting">
+              <h2 class="setting-label">כיוון המשחק</h2>
+              <div class="choices two">
+                <button type="button" class="choice dir-choice" data-group="direction" data-value="w2p">
+                  <span class="dir-example"><span class="en" dir="ltr">cat</span><span class="arrow">←</span><span>🐱</span></span>
+                  <span class="choice-label">מילה ← תמונה</span>
+                </button>
+                <button type="button" class="choice dir-choice" data-group="direction" data-value="p2w">
+                  <span class="dir-example"><span>🐱</span><span class="arrow">←</span><span class="en" dir="ltr">cat</span></span>
+                  <span class="choice-label">תמונה ← מילה</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="setting">
+              <h2 class="setting-label">רמת האפשרויות</h2>
+              <div class="choices two">
+                <button type="button" class="choice level-choice" data-group="level" data-value="easy">
+                  <span class="choice-emoji">🙂</span><span class="choice-label">קלה</span>
+                </button>
+                <button type="button" class="choice level-choice" data-group="level" data-value="hard">
+                  <span class="choice-emoji">🧠</span><span class="choice-label">מאתגרת</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-col">
+            <div class="setting">
+              <h2 class="setting-label">נושא</h2>
+              <div class="choices topics" id="topicOptions"></div>
+            </div>
+
+            <div class="setting reading-setting">
+              <button type="button" id="readingToggle" class="toggle" role="switch" aria-checked="true">
+                <span class="toggle-text">הקראה קולית באנגלית 🔊</span>
+                <span class="toggle-track"><span class="toggle-knob"></span></span>
+              </button>
+              <p id="noVoiceNote" class="note" hidden>אין בדפדפן קול באנגלית – משחקים בלי הקראה</p>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="startBtn" class="btn btn-start">התחל לשחק ▶</button>
+      </div>
+    </section>
+
+    <!-- ===== Screen 2: trivia ===== -->
+    <section id="gameScreen" class="screen">
+      <div class="card game-card">
+        <header class="topbar">
+          <div class="progress-wrap">
+            <div class="progress-row">
+              <span id="progressText" class="progress-text"></span>
+              <span class="stars-pill" aria-label="כוכבים">⭐ <span id="starCount" dir="ltr">0</span></span>
+            </div>
+            <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+          </div>
+          <div class="top-actions">
+            <button type="button" class="btn btn-small btn-new-game">🔄 משחק חדש</button>
+            <button type="button" class="btn btn-small btn-settings">⚙️ שינוי הגדרות</button>
+          </div>
+        </header>
+
+        <div id="gameBody" class="game-body">
+          <div class="task-card">
+            <p id="instruction" class="instruction"></p>
+            <div id="taskContent" class="task-content"></div>
+          </div>
+          <div id="feedback" class="feedback" aria-live="polite"></div>
+          <div id="options" class="options"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Screen 3: summary ===== -->
+    <section id="summaryScreen" class="screen">
+      <div class="card summary-card">
+        <div id="sumStars" class="sum-stars"></div>
+        <h2 id="sumTitle" class="sum-title"></h2>
+        <p id="sumScore" class="sum-score"></p>
+        <ul id="sumList" class="sum-list"></ul>
+        <div class="sum-actions">
+          <button type="button" class="btn btn-primary btn-new-game">🔄 משחק חדש</button>
+          <button type="button" class="btn btn-secondary btn-settings">⚙️ שינוי הגדרות</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="words.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

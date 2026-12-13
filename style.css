@@ -1,0 +1,561 @@
+/* =========================================================
+   ליאב ברק - הוראה מתקנת – עיצוב דף הבית
+   עולם מאויר: שמיים, קשת, עננים ודשא עם פרחים.
+   ========================================================= */
+
+:root {
+  --font: "Rubik", "Segoe UI", Arial, sans-serif;
+  --font-hand: "Playpen Sans Hebrew", "Rubik", "Segoe UI", Arial, sans-serif;
+
+  --ink: #3E3550;          /* טקסט */
+  --ink-soft: #5E5670;
+  --pencil: #5B4636;       /* קווי "עיפרון" */
+  --paper: #FFFDF6;
+  --focus: #3E6FB0;
+
+  /* ברירת מחדל ("הכול") – צהוב של הקשת */
+  --c: #FAE08F;
+  --line: #E2BE4C;
+  --tint: #FFF7D9;
+  --deep: #6E5200;
+}
+
+/* ---------- צבע קשת לכל נושא ----------
+   --c    צבע פסטל עיקרי (כפתורים, סלוטייפ)
+   --line קו/מסגרת בגוון של הנושא
+   --tint רקע בהיר (איור, תגית)
+   --deep טקסט כהה בגוון הנושא */
+.s-math    { --c: #F8C38D; --line: #E39A55; --tint: #FFF1E1; --deep: #8C4612; }
+.s-english { --c: #A8D2F1; --line: #6AA8DA; --tint: #E8F4FC; --deep: #1F5A8E; }
+.s-nikud   { --c: #F3A29B; --line: #DE7B72; --tint: #FDEBE8; --deep: #973A33; }
+.s-hebrew  { --c: #CDBDEB; --line: #9F88D6; --tint: #F2EDFB; --deep: #573D99; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: linear-gradient(180deg, #BFE2F6 0%, #D6EDFA 30%, #EAF6F8 65%, #F3F9E6 100%) fixed;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+/* מרקם נייר עדין על כל הדף */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("assets/paper.svg");
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  right: 16px;
+  z-index: 10;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { top: 16px; }
+
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* =================== שמיים ועננים =================== */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cloud {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: auto;
+  opacity: 0.9;
+  filter: drop-shadow(0 6px 8px rgba(80, 130, 170, 0.12));
+  animation: drift var(--t, 90s) linear infinite;
+  animation-delay: var(--d, 0s);
+  will-change: transform;
+}
+.c1 { --x: 4%;  --y: 4%;  --w: 190px; --t: 95s;  --d: -20s; }
+.c2 { --x: 62%; --y: 12%; --w: 140px; --t: 120s; --d: -70s; opacity: .75; }
+.c3 { --x: 30%; --y: 34%; --w: 230px; --t: 140s; --d: -40s; opacity: .55; }
+.c4 { --x: 80%; --y: 48%; --w: 160px; --t: 110s; --d: -95s; opacity: .6; }
+.c5 { --x: 12%; --y: 62%; --w: 120px; --t: 100s; --d: -10s; opacity: .5; }
+.c6 { --x: 50%; --y: 76%; --w: 180px; --t: 130s; --d: -60s; opacity: .45; }
+
+/* ענן נוסע מחוץ למסך בצד אחד ועד מחוץ למסך בצד השני */
+@keyframes drift {
+  from { transform: translateX(-100vw); }
+  to   { transform: translateX(100vw); }
+}
+
+/* =================== כותרת וקשת =================== */
+.hero {
+  /* --rw: רוחב הקשת. נקבע לפי רוחב וגם לפי גובה המסך,
+     כך שהכותרת כולה תופסת בערך שליש מגובה המסך. */
+  --rw: clamp(300px, min(92vw, 55vh), 640px);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: clamp(6px, 1.6vh, 18px) 16px 0;
+  text-align: center;
+}
+
+.hero-art {
+  position: relative;
+  width: var(--rw);
+  aspect-ratio: 800 / 395;
+  margin: 0 auto;
+}
+
+.rainbow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* הכותרת יושבת בתוך פנים הקשת, מעל העננים */
+.hero-title {
+  position: absolute;
+  top: 51%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-hand);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--ink);
+  /* הילה לבנה רכה – קריאות מעל הקשת */
+  text-shadow: 0 0 5px #fff, 0 0 12px #fff, 0 0 22px rgba(255, 255, 255, 0.9);
+}
+.t-name {
+  font-size: max(1.75rem, calc(var(--rw) * 0.08));
+}
+.t-role {
+  margin-top: 0.1em;
+  font-size: max(1rem, calc(var(--rw) * 0.043));
+  font-weight: 600;
+  color: #5A4A8A;
+}
+
+.hero-sub {
+  position: relative;
+  display: inline-block;
+  margin: clamp(2px, 0.6vh, 6px) auto 0;
+  padding: 3px 16px;
+  font-size: clamp(0.95rem, 0.75rem + 0.6vw, 1.15rem);
+  color: var(--ink-soft);
+  background: rgba(255, 253, 246, 0.85);
+  border: 2px solid rgba(91, 70, 54, 0.35);
+  border-radius: 18px 26px 16px 28px / 22px 16px 24px 18px;
+  text-wrap: balance;
+}
+
+/* =================== סינון – כפתורי ענן =================== */
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 32px) 30px;
+}
+.main:focus { outline: none; }
+
+.filters { margin: clamp(4px, 1.2vh, 12px) 0 clamp(26px, 4vh, 40px); }
+
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 10px;
+}
+
+.filter-btn {
+  --fill: #fff;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  min-width: 116px;
+  padding: 16px 26px 6px;
+  border: 0;
+  border-radius: 40px;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+/* שכבת המילוי וקו המתאר של הענן – באמצעות מסכה */
+.filter-btn::before,
+.filter-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-mask: var(--shape) center / 100% 100% no-repeat;
+          mask: var(--shape) center / 100% 100% no-repeat;
+  transition: background-color 0.25s ease;
+}
+.filter-btn::before {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 92' preserveAspectRatio='none'%3E%3Cpath d='M34 82 C12 84 6 60 26 52 C20 32 46 20 62 32 C70 10 106 8 116 28 C128 14 158 18 160 38 C184 34 198 56 184 68 C192 82 176 90 160 84 C130 90 70 90 34 82 Z'/%3E%3C/svg%3E");
+  background: var(--fill);
+  filter: drop-shadow(0 4px 6px rgba(70, 110, 150, 0.18));
+}
+.filter-btn::after {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 92' preserveAspectRatio='none'%3E%3Cpath d='M34 82 C12 84 6 60 26 52 C20 32 46 20 62 32 C70 10 106 8 116 28 C128 14 158 18 160 38 C184 34 198 56 184 68 C192 82 176 90 160 84 C130 90 70 90 34 82 Z' fill='none' stroke='%23000' stroke-width='3' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  background: var(--line);
+}
+.filter-btn:hover { transform: translateY(-4px); }
+.filter-btn:active { transform: translateY(2px) scale(0.97); }
+
+.filter-count {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 5px;
+  border-radius: 50% 46% 52% 48% / 48% 54% 46% 52%;
+  background: var(--tint);
+  border: 2px solid var(--line);
+  color: var(--deep);
+  font-size: 0.95rem;
+}
+.filter-btn[aria-pressed="true"] { --fill: var(--c); }
+.filter-btn[aria-pressed="true"]::after { background: var(--pencil); }
+.filter-btn[aria-pressed="true"] .filter-count {
+  background: var(--paper);
+  border-color: var(--pencil);
+  color: var(--ink);
+}
+
+/* =================== רשת הכרטיסים =================== */
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 272px), 1fr));
+  gap: clamp(42px, 5vw, 56px) clamp(22px, 3vw, 34px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.grid.is-leaving {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.card-item[hidden] { display: none; }
+.card-item.is-entering {
+  animation: pop-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(22px) rotate(-2deg) scale(0.95); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* =================== כרטיס – דף נייר מצויר =================== */
+.card {
+  --tilt: -0.8deg;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px 12px 0;
+  color: inherit;
+  text-decoration: none;
+  background: var(--paper) url("assets/paper.svg");
+  border: 2.5px solid var(--pencil);
+  /* פינות לא אחידות = מראה של ציור ביד */
+  border-radius: 26px 34px 22px 38px / 34px 22px 36px 26px;
+  box-shadow: 3px 5px 0 rgba(91, 70, 54, 0.14), 0 16px 30px rgba(60, 100, 80, 0.14);
+  rotate: var(--tilt);
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2), rotate 0.25s ease, box-shadow 0.25s ease;
+}
+.card-item:nth-child(3n+2) .card { --tilt: 0.7deg; }
+.card-item:nth-child(3n) .card { --tilt: -0.3deg; }
+
+/* קו עיפרון שני, קצת "לא במקום" – כמו סקיצה */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -5px -3px -3px -6px;
+  border: 1.5px solid rgba(91, 70, 54, 0.32);
+  border-radius: 36px 22px 40px 24px / 24px 36px 22px 34px;
+  pointer-events: none;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-8px);
+  rotate: 0deg;
+  box-shadow: 4px 8px 0 rgba(91, 70, 54, 0.14), 0 24px 40px rgba(60, 100, 80, 0.2);
+}
+.card:active { transform: translateY(-2px); }
+.card:focus-visible { outline-offset: 8px; }
+
+/* סלוטייפ צבעוני בראש הכרטיס */
+.card-tape {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 92px;
+  height: 28px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: color-mix(in srgb, var(--c) 82%, transparent);
+  clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 82% 0, 88% 9%, 94% 0, 100% 10%, 100% 92%, 94% 100%, 88% 90%, 82% 100%, 18% 100%, 12% 91%, 6% 100%, 0 90%);
+  z-index: 1;
+}
+.card-item:nth-child(even) .card-tape { rotate: 4deg; }
+
+.card-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  border-radius: 20px 28px 18px 30px / 26px 18px 28px 20px;
+  background:
+    radial-gradient(ellipse at 30% 25%, rgba(255, 255, 255, 0.75) 0, transparent 55%),
+    radial-gradient(ellipse at 80% 85%, color-mix(in srgb, var(--c) 45%, transparent) 0, transparent 60%),
+    var(--tint);
+  border: 2px solid color-mix(in srgb, var(--line) 55%, transparent);
+  overflow: hidden;
+}
+.card-img {
+  width: 96%;
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.card:hover .card-img,
+.card:focus-visible .card-img {
+  transform: scale(1.06) rotate(-2deg);
+}
+.card-glyph {
+  font-family: var(--font-hand);
+  font-weight: 800;
+  font-size: 4rem;
+  color: var(--deep);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+  padding: 16px 8px 30px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 14px;
+  background: var(--tint);
+  color: var(--deep);
+  border: 2px solid var(--line);
+  border-radius: 14px 20px 12px 22px / 18px 12px 20px 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.card-title {
+  margin: 2px 0 0;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 1.42rem;
+  line-height: 1.25;
+}
+
+.card-desc {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.04rem;
+  line-height: 1.5;
+}
+
+.card-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  translate: 0 8px;
+  padding: 8px 22px;
+  background: var(--c);
+  color: var(--ink);
+  border: 2.5px solid var(--pencil);
+  border-radius: 22px 30px 20px 28px / 26px 20px 28px 22px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  box-shadow: 2px 3px 0 rgba(91, 70, 54, 0.25);
+}
+.card-play-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.card:hover .card-play-arrow,
+.card:focus-visible .card-play-arrow { transform: translateX(-6px); }
+
+/* דשא ופרח קטנים ב"רגלי" הכרטיס – כאילו הוא נעוץ בדשא */
+.card-deco {
+  position: absolute;
+  bottom: -16px;
+  left: 14px;
+  width: 92px;
+  height: 52px;
+  pointer-events: none;
+}
+.card-deco .deco-tuft {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 78px;
+  height: 26px;
+}
+.card-deco .deco-flw {
+  position: absolute;
+  bottom: 2px;
+  width: 24px;
+  height: 44px;
+  transform-origin: 50% 100%;
+}
+.card-deco .deco-flw:nth-of-type(2) { left: 8px; }
+.card-deco .deco-flw:nth-of-type(3) { left: 46px; width: 19px; height: 34px; }
+
+.card:hover .deco-flw,
+.card:focus-visible .deco-flw {
+  animation: sway 1.1s ease-in-out infinite alternate;
+}
+.card:hover .deco-flw:nth-of-type(3),
+.card:focus-visible .deco-flw:nth-of-type(3) { animation-delay: -0.5s; }
+
+@keyframes sway {
+  from { transform: rotate(-9deg); }
+  to   { transform: rotate(9deg); }
+}
+
+.noscript {
+  text-align: center;
+  font-size: 1.2rem;
+  padding: 24px;
+  background: var(--paper);
+  border: 2px solid var(--pencil);
+  border-radius: 24px;
+}
+
+/* =================== פוטר על הדשא =================== */
+.footer {
+  position: relative;
+  margin-top: clamp(30px, 5vw, 60px);
+}
+.hills {
+  position: relative;
+  height: clamp(130px, 16vw, 220px);
+}
+.hills-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hills .flw,
+.hills .tuft {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--y);
+  transform-origin: 50% 100%;
+}
+.hills .flw {
+  width: calc(30px * var(--s, 1));
+  height: calc(54px * var(--s, 1));
+  animation: breeze 5s ease-in-out infinite alternate;
+  pointer-events: auto;
+}
+.hills .flw:nth-of-type(odd) { animation-duration: 6.5s; animation-delay: -2s; }
+.hills .flw:hover { animation: sway 0.9s ease-in-out infinite alternate; }
+.hills .tuft { width: 64px; height: 24px; }
+
+@keyframes breeze {
+  from { transform: rotate(-3deg); }
+  to   { transform: rotate(3deg); }
+}
+
+.footer-ground {
+  margin-top: -2px; /* מתחבר בלי רווח לגבעה הקדמית */
+  padding: 4px 20px 26px;
+  background: #9CD186;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #2C4824;
+}
+.footer-ground p { margin: 2px 0; }
+.footer-contact { font-size: 0.8rem; }
+.footer-ground a {
+  color: #1D4570;
+  text-underline-offset: 3px;
+}
+.footer-ground a:hover { color: var(--ink); }
+
+/* =================== מסכים קטנים =================== */
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .filters-row { gap: 2px 4px; }
+  .filter-btn { min-width: 0; min-height: 50px; gap: 6px; padding: 14px 15px 4px; font-size: 1rem; }
+  .card { rotate: 0deg; }
+  .c3, .c6 { display: none; }
+  .hills .flw:nth-of-type(even) { display: none; }
+}
+
+/* =================== בלי תנועה למי שביקש =================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .card:hover, .card:focus-visible { transform: none; }
+  .card:hover .card-img, .card:focus-visible .card-img { transform: none; }
+}
