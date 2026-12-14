@@ -18,6 +18,7 @@ const settings = { speech: true, sound: true };
 
 /* מצב המשחק הנוכחי */
 const game = {
+  topic: "mixed",  // "mixed" = לפי רמות, אחרת מזהה נושא מתוך TOPICS
   level: 1,
   words: [],
   cards: [],
@@ -29,7 +30,7 @@ const game = {
 };
 
 /* המילים של הסבב הקודם בכל רמה – כדי לא לחזור עליהן */
-const lastRoundWords = { 1: [], 2: [], 3: [] };
+const lastRoundWords = {};   // מפתח: מספר רמה או "topic:<id>"
 
 const $ = (id) => document.getElementById(id);
 
@@ -91,6 +92,19 @@ function pickWordsForRound(level, avoidWords = []) {
     }
   }
   return pick;
+}
+
+/* כל המילים של נושא מסוים, מכל הרמות */
+function getTopicWords(topicId) {
+  return Object.values(WORD_BANK).flat().filter((w) => w.category === topicId);
+}
+
+/* בוחר 8 מילים אקראיות מנושא אחד (בלי כלל הגיוון בין קטגוריות) */
+function pickWordsForTopic(topicId, avoidWords = []) {
+  const bank = getTopicWords(topicId);
+  const fresh = bank.filter((w) => !avoidWords.includes(w.word));
+  const pool = fresh.length >= PAIRS_PER_ROUND ? fresh : bank;
+  return shuffle(pool).slice(0, PAIRS_PER_ROUND);
 }
 
 /* ---------------- בניית הלוח ---------------- */
@@ -173,11 +187,15 @@ function showScreen(id) {
   if (id === "screen-game") requestAnimationFrame(fitAllWords);
 }
 
-/* מתחיל סבב חדש ברמה הנתונה */
-function startRound(level) {
+/* מתחיל סבב חדש: לפי רמה (מעורב) או לפי נושא */
+function startRound(level, topic = "mixed") {
   game.level = level;
-  game.words = pickWordsForRound(level, lastRoundWords[level]);
-  lastRoundWords[level] = game.words.map((w) => w.word);
+  game.topic = topic;
+  const key = topic === "mixed" ? level : "topic:" + topic;
+  game.words = topic === "mixed"
+    ? pickWordsForRound(level, lastRoundWords[key] || [])
+    : pickWordsForTopic(topic, lastRoundWords[key] || []);
+  lastRoundWords[key] = game.words.map((w) => w.word);
   game.cards = buildBoard(game.words);
   game.open = [];
   game.locked = false;
@@ -185,8 +203,9 @@ function startRound(level) {
   game.pairs = 0;
   game.finished = false;
 
-  const lv = LEVELS[level];
+  const lv = topic === "mixed" ? LEVELS[level] : TOPICS.find((t) => t.id === topic);
   $("hud-level").textContent = `${lv.name} ${lv.emoji}`;
+  $("btn-to-levels").textContent = topic === "mixed" ? "חזרה לבחירת רמה" : "חזרה לבחירת נושא";
   setMessage("", false);
   updateHud();
   clearConfetti();
@@ -327,9 +346,14 @@ function showWin() {
   });
 
   // כפתור "לשחק ברמה הבאה" / "חזרה לבחירת רמה" ברמה 3
-  const isTop = game.level === 3;
-  $("btn-win-next").textContent = isTop ? "חזרה לבחירת רמה" : "לשחק ברמה הבאה";
-  $("win-top-level").hidden = !isTop;
+  if (game.topic === "mixed") {
+    const isTop = game.level === 3;
+    $("btn-win-next").textContent = isTop ? "חזרה לבחירת רמה" : "לשחק ברמה הבאה";
+    $("win-top-level").hidden = !isTop;
+  } else {
+    $("btn-win-next").textContent = "לבחור נושא אחר";
+    $("win-top-level").hidden = true;
+  }
 
   showScreen("screen-win");
   playSfx("win");
@@ -532,6 +556,18 @@ function selfTest() {
     check(`רמה ${lv}: כל לוח תקין (8 תמונות + 8 מילים תואמות)`, bad === 0, `${bad} לוחות שגויים`);
   });
 
+  // 5. כל נושא: לפחות 8 מילים, וכל סבב נושא תקין
+  TOPICS.forEach((t) => {
+    const n = getTopicWords(t.id).length;
+    let bad = 0;
+    for (let i = 0; i < 50; i++) {
+      const pick = pickWordsForTopic(t.id);
+      if (pick.length !== PAIRS_PER_ROUND || new Set(pick.map((w) => w.word)).size !== PAIRS_PER_ROUND ||
+          pick.some((w) => w.category !== t.id)) bad++;
+    }
+    check(`נושא ${t.name}: לפחות ${PAIRS_PER_ROUND} מילים וסבבים תקינים`, n >= PAIRS_PER_ROUND && bad === 0, `${n} מילים, ${bad} כשלים`);
+  });
+
   const failed = results.filter((r) => !r.ok);
   console.groupCollapsed(
     failed.length
@@ -565,17 +601,41 @@ function init() {
   $("btn-start").addEventListener("click", () => {
     getAudio(); // פותח את ה-AudioContext אחרי פעולת משתמש
     loadVoices();
-    showScreen("screen-levels");
+    showScreen("screen-topics");
   });
-  $("btn-levels-back").addEventListener("click", () => showScreen("screen-start"));
+
+  // כרטיסי הנושאים
+  const topicList = $("topic-list");
+  TOPICS.forEach((t, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `topic-card topic-c${i % 5}`;
+    btn.dataset.topic = t.id;
+    btn.innerHTML = '<span class="topic-emoji"></span><span class="topic-name"></span>';
+    btn.querySelector(".topic-emoji").textContent = t.emoji;
+    btn.querySelector(".topic-name").textContent = t.name;
+    topicList.appendChild(btn);
+  });
+  document.querySelectorAll(".topic-card").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      if (btn.dataset.topic === "mixed") showScreen("screen-levels");
+      else startRound(1, btn.dataset.topic);
+    })
+  );
+  $("btn-topics-back").addEventListener("click", () => showScreen("screen-start"));
+
+  $("btn-levels-back").addEventListener("click", () => showScreen("screen-topics"));
   document.querySelectorAll(".level-card").forEach((btn) =>
     btn.addEventListener("click", () => startRound(Number(btn.dataset.level)))
   );
-  $("btn-new-game").addEventListener("click", () => startRound(game.level));
-  $("btn-to-levels").addEventListener("click", () => showScreen("screen-levels"));
-  $("btn-win-new").addEventListener("click", () => startRound(game.level));
+  $("btn-new-game").addEventListener("click", () => startRound(game.level, game.topic));
+  $("btn-to-levels").addEventListener("click", () =>
+    showScreen(game.topic === "mixed" ? "screen-levels" : "screen-topics")
+  );
+  $("btn-win-new").addEventListener("click", () => startRound(game.level, game.topic));
   $("btn-win-next").addEventListener("click", () => {
-    if (game.level < 3) startRound(game.level + 1);
+    if (game.topic !== "mixed") { clearConfetti(); showScreen("screen-topics"); }
+    else if (game.level < 3) startRound(game.level + 1);
     else { clearConfetti(); showScreen("screen-levels"); }
   });
   $("mute-btn").addEventListener("click", toggleMute);

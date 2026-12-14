@@ -1,0 +1,128 @@
+/* =========================================================
+   כפתור "לדף הבית" – משותף לכל המשחקים.
+   כל הכללים מתחילים ב-.lb-home-link כדי לא להתנגש בעיצוב של המשחקים.
+   המיקום: פינה ימנית עליונה (כפתור ההשתקה של המשחקים נמצא משמאל).
+   ========================================================= */
+
+.lb-home-link {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  z-index: 9000;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 46px;
+  margin: 0;
+  padding: 5px 15px 5px 11px;
+  box-sizing: border-box;
+  font-family: "Rubik", "Varela Round", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #3E3550;
+  text-decoration: none;
+  white-space: nowrap;
+  background: #FFFDF6;
+  border: 2px solid #5B4636;
+  /* פינות לא אחידות – מראה של ציור ביד, כמו בדף הבית */
+  border-radius: 20px 26px 18px 28px / 24px 18px 26px 20px;
+  box-shadow: 2px 3px 0 rgba(91, 70, 54, 0.22), 0 6px 14px rgba(60, 90, 120, 0.16);
+  rotate: -1.5deg;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s ease, rotate 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* מיקומים חלופיים למשחקים שהפינה הימנית העליונה תפוסה בהם
+   (מוסיפים את המחלקה לכפתור באותו משחק) */
+.lb-home-link.lb-home-link--bottom-right {
+  top: auto;
+  bottom: max(10px, env(safe-area-inset-bottom));
+}
+.lb-home-link.lb-home-link--bottom-left {
+  top: auto;
+  right: auto;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: max(10px, env(safe-area-inset-left));
+}
+.lb-home-link.lb-home-link--bottom-center {
+  top: auto;
+  right: auto;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+}
+
+/* פינה ימנית תחתונה רק במסכים רחבים (בטלפון נשאר למעלה) */
+@media (min-width: 601px) {
+  .lb-home-link.lb-home-link--wide-bottom-right {
+    top: auto;
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+}
+
+/* גרסה קומפקטית – רק אייקון הבית – כשאין מקום לטקסט.
+   הטקסט "לדף הבית" נשאר לקוראי מסך. */
+@media (max-width: 600px) {
+  .lb-home-link.lb-home-link--icon-mobile { padding: 0; width: 44px; min-height: 44px; justify-content: center; }
+  .lb-home-link.lb-home-link--icon-mobile span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+@media (min-width: 821px) and (max-width: 1180px) {
+  .lb-home-link.lb-home-link--icon-tablet { padding: 0; width: 48px; min-height: 48px; justify-content: center; }
+  .lb-home-link.lb-home-link--icon-tablet span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+
+.lb-home-link:hover {
+  transform: translateY(-2px);
+  rotate: 0deg;
+  box-shadow: 3px 5px 0 rgba(91, 70, 54, 0.22), 0 10px 18px rgba(60, 90, 120, 0.2);
+}
+
+.lb-home-link:active {
+  transform: translateY(2px);
+  box-shadow: 1px 1px 0 rgba(91, 70, 54, 0.22);
+}
+
+.lb-home-link:focus-visible {
+  outline: 4px solid #3E6FB0;
+  outline-offset: 3px;
+}
+
+.lb-home-link svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+}
+
+.lb-home-link span {
+  font: inherit;
+  color: inherit;
+}
+
+/* מסכים קטנים – כפתור קצת יותר קומפקטי (עדיין נוח ללחיצה) */
+@media (max-width: 600px) {
+  .lb-home-link {
+    min-height: 42px;
+    padding: 4px 11px 4px 8px;
+    gap: 5px;
+    font-size: 14px;
+  }
+  .lb-home-link svg { width: 22px; height: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-home-link { transition: none; rotate: 0deg; }
+  .lb-home-link:hover, .lb-home-link:active { transform: none; }
+}
+
+/* בהדפסה אין צורך בכפתור */
+@media print {
+  .lb-home-link { display: none; }
+}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>כתיבת מספרים באנגלית</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Varela+Round&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../assets/home-button.css">
+</head>
+<body>
+
+  <!-- כפתור חזרה לדף הבית (עיצוב: ../assets/home-button.css) -->
+  <a class="lb-home-link" href="../index.html">
+    <svg viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+      <path d="M6 11.5 V22 H20 V11.5" fill="#F8C38D" stroke="#5B4636" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M11 22 V16.5 Q13 15 15 16.5 V22" fill="#A8D2F1" stroke="#5B4636" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M3 12.5 L13 4 L23 12.5" fill="none" stroke="#E07A72" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>לדף הבית</span>
+  </a>
+
+  <!-- ===================== רקע מצויר ===================== -->
+  <div class="background" aria-hidden="true">
+    <svg class="sun" viewBox="0 0 200 200">
+      <g class="sun-rays" stroke="#FFC93C" stroke-width="9" stroke-linecap="round">
+        <line x1="100" y1="8"   x2="100" y2="30"/>
+        <line x1="100" y1="170" x2="100" y2="192"/>
+        <line x1="8"   y1="100" x2="30"  y2="100"/>
+        <line x1="170" y1="100" x2="192" y2="100"/>
+        <line x1="35"  y1="35"  x2="51"  y2="51"/>
+        <line x1="149" y1="149" x2="165" y2="165"/>
+        <line x1="35"  y1="165" x2="51"  y2="149"/>
+        <line x1="149" y1="51"  x2="165" y2="35"/>
+      </g>
+      <circle cx="100" cy="100" r="54" fill="#FFD84D" stroke="#FFC22E" stroke-width="5"/>
+      <circle cx="82" cy="94" r="5.5" fill="#6B4F2A"/>
+      <circle cx="118" cy="94" r="5.5" fill="#6B4F2A"/>
+      <circle cx="72" cy="110" r="7" fill="#FFAE80" opacity=".6"/>
+      <circle cx="128" cy="110" r="7" fill="#FFAE80" opacity=".6"/>
+      <path d="M84 114 Q100 128 116 114" fill="none" stroke="#6B4F2A" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- הקשת: קצותיה בתחתית, והדשא מצויר מעליה ומסתיר אותם -->
+    <svg class="rainbow" viewBox="0 0 200 100" preserveAspectRatio="none">
+      <g fill="none" stroke-width="7">
+        <path d="M4 100 A96 96 0 0 1 196 100"   stroke="#FF8A8A"/>
+        <path d="M11 100 A89 89 0 0 1 189 100"  stroke="#FFB870"/>
+        <path d="M18 100 A82 82 0 0 1 182 100"  stroke="#FFE170"/>
+        <path d="M25 100 A75 75 0 0 1 175 100"  stroke="#8FDB8F"/>
+        <path d="M32 100 A68 68 0 0 1 168 100"  stroke="#7EC8F2"/>
+        <path d="M39 100 A61 61 0 0 1 161 100"  stroke="#B99CF0"/>
+      </g>
+    </svg>
+
+    <div class="bg-cloud bc1"></div>
+    <div class="bg-cloud bc2"></div>
+    <div class="bg-cloud bc3"></div>
+    <div class="bg-cloud bc4"></div>
+
+    <div class="grass">
+      <svg class="grass-back" viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path d="M0 40 C120 10 240 30 360 22 S600 4 720 20 S900 30 1000 14 L1000 100 L0 100 Z" fill="#8FD47A"/>
+      </svg>
+      <svg class="grass-front" viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path d="M0 50 C150 30 300 52 450 40 S750 26 860 42 S960 46 1000 38 L1000 100 L0 100 Z" fill="#6CC25A"/>
+      </svg>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute">
+      <symbol id="flower" viewBox="0 0 40 60">
+        <path d="M20 26 L20 60" stroke="#3E9A3E" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 46 Q30 38 34 42 Q28 50 20 48" fill="#4DAF4D"/>
+        <g fill="currentColor">
+          <circle cx="20" cy="11" r="7"/>
+          <circle cx="29" cy="18" r="7"/>
+          <circle cx="26" cy="28" r="7"/>
+          <circle cx="14" cy="28" r="7"/>
+          <circle cx="11" cy="18" r="7"/>
+        </g>
+        <circle cx="20" cy="20" r="5.5" fill="#FFD84D" stroke="#F2B630" stroke-width="1.5"/>
+      </symbol>
+    </svg>
+    <div class="flowers">
+      <svg class="flower" style="--x:4%;  --s:1;    color:#FF8FC0"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:13%; --s:.8;   color:#FFD84D"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:22%; --s:1.1;  color:#B58BF0"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:33%; --s:.85;  color:#FF7B7B"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:45%; --s:.95;  color:#FF8FC0"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:56%; --s:.8;   color:#B58BF0"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:66%; --s:1.05; color:#FFD84D"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:77%; --s:.9;   color:#FF7B7B"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:87%; --s:1;    color:#FF8FC0"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:95%; --s:.8;   color:#B58BF0"><use href="#flower"/></svg>
+    </div>
+  </div>
+
+  <!-- כפתור השתקה – תמיד גלוי (משתיק רק את אפקטי הצליל, לא את ההקראה) -->
+  <button class="mute-btn" id="muteBtn" type="button" aria-label="השתקת צלילים">🔊</button>
+
+  <main class="app">
+
+    <!-- ===================== מסך 1: פתיחה ===================== -->
+    <section class="screen screen-welcome is-active" id="welcomeScreen">
+      <div class="card welcome-card">
+        <h1 class="welcome-title">כתיבת מספרים באנגלית 🔢</h1>
+        <p class="welcome-text">רואים ספרה, שומעים אותה באנגלית, וכותבים את המילה באותיות!</p>
+        <div class="welcome-example" dir="ltr" aria-hidden="true">
+          <span class="example-num">3</span>
+          <span class="example-arrow">→</span>
+          <span class="example-tiles">
+            <span class="mini-tile c0">t</span><span class="mini-tile c1">h</span><span class="mini-tile c2">r</span><span class="mini-tile c3">e</span><span class="mini-tile c4">e</span>
+          </span>
+        </div>
+        <button class="btn btn-big btn-start" id="startBtn" type="button">המשך</button>
+      </div>
+    </section>
+
+    <!-- ===================== מסך 2: הגדרות ===================== -->
+    <section class="screen screen-settings" id="settingsScreen">
+      <div class="card settings-card">
+        <h2 class="settings-title">הגדרות המשחק ⚙️</h2>
+
+        <h3 class="settings-label">סוג התרגול</h3>
+        <div class="choice-grid" id="modeCards" role="radiogroup" aria-label="סוג התרגול">
+          <button class="choice-card" type="button" role="radio" data-mode="build">
+            <span class="choice-check" aria-hidden="true">✓</span>
+            <span class="choice-emoji" aria-hidden="true">🧩</span>
+            <span class="choice-name">בניית המילה</span>
+            <span class="choice-desc">בונים את המילה מאריחי אותיות</span>
+          </button>
+          <button class="choice-card" type="button" role="radio" data-mode="fill">
+            <span class="choice-check" aria-hidden="true">✓</span>
+            <span class="choice-emoji" aria-hidden="true">✏️</span>
+            <span class="choice-name">השלמת אותיות חסרות</span>
+            <span class="choice-desc">משלימים את האותיות שחסרות במילה</span>
+          </button>
+          <button class="choice-card" type="button" role="radio" data-mode="match">
+            <span class="choice-check" aria-hidden="true">✓</span>
+            <span class="choice-emoji" aria-hidden="true">🔗</span>
+            <span class="choice-name">חיבור בקו</span>
+            <span class="choice-desc">מחברים כל תמונה למילה שלה</span>
+          </button>
+        </div>
+
+        <h3 class="settings-label">טווח המספרים</h3>
+        <div class="choice-grid choice-grid-range" id="rangeCards" role="radiogroup" aria-label="טווח המספרים">
+          <button class="choice-card range-card" type="button" role="radio" data-range="10">
+            <span class="choice-check" aria-hidden="true">✓</span>
+            <span class="choice-range" dir="ltr">1–10</span>
+          </button>
+          <button class="choice-card range-card" type="button" role="radio" data-range="20">
+            <span class="choice-check" aria-hidden="true">✓</span>
+            <span class="choice-range" dir="ltr">1–20</span>
+          </button>
+          <button class="choice-card range-card" type="button" role="radio" data-range="100">
+            <span class="choice-check" aria-hidden="true">✓</span>
+            <span class="choice-range" dir="ltr">1–100</span>
+          </button>
+        </div>
+        <p class="settings-note" id="rangeNote">במצב חיבור בקו משחקים עד <span dir="ltr">10</span></p>
+
+        <button class="btn btn-big btn-start" id="playBtn" type="button">התחל משחק</button>
+      </div>
+    </section>
+
+    <!-- ===================== מסך 3: משחק ===================== -->
+    <section class="screen screen-game" id="gameScreen">
+      <header class="card topbar">
+        <div class="topbar-row">
+          <div class="counter" id="counter"></div>
+          <div class="topbar-actions">
+            <button class="btn btn-small" id="newGameBtn" type="button">משחק חדש</button>
+            <button class="btn btn-small" id="settingsBtn" type="button">שינוי הגדרות ⚙️</button>
+            <button class="btn btn-small btn-ghost" id="homeBtn" type="button">חזרה למסך הפתיחה</button>
+          </div>
+        </div>
+        <ol class="stars" id="stars" aria-label="כוכבים שנאספו"></ol>
+      </header>
+
+      <div class="card play-card" id="playCard">
+        <div class="number-row">
+          <button class="btn hint-btn" id="hintBtn" type="button">💡 רמז</button>
+          <div class="number-box" id="numberBox" dir="ltr">
+            <span class="number" id="number">1</span>
+            <button class="speak-btn" id="speakBtn" type="button" aria-label="השמעת המילה באנגלית">🔊</button>
+          </div>
+          <button class="btn clear-btn" id="clearBtn" type="button">נקה 🧹</button>
+        </div>
+
+        <div class="cells" id="cells" dir="ltr" aria-label="משבצות המילה"></div>
+
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+        <div class="bank" id="bank" dir="ltr" aria-label="אותיות לבחירה"></div>
+
+        <!-- מצב "חיבור בקו": תמונות (ימין), רווח לציור, מילים (שמאל), ושכבת קווים מעל -->
+        <div class="match-board" id="matchBoard" hidden>
+          <div class="match-col match-pics" id="matchPics"></div>
+          <div class="match-gap" aria-hidden="true"></div>
+          <div class="match-col match-words" id="matchWords"></div>
+          <svg class="match-lines" id="matchLines" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== מסך 4: סיכום ===================== -->
+    <section class="screen screen-summary" id="summaryScreen">
+      <div class="card summary-card">
+        <h2 class="summary-title" id="summaryTitle"></h2>
+        <ol class="stars stars-summary" id="summaryStars" aria-label="הכוכבים שלי"></ol>
+        <p class="summary-score" id="summaryScore"></p>
+        <ul class="review-list" id="reviewList"></ul>
+        <div class="summary-actions">
+          <button class="btn btn-big btn-start" id="summaryNewBtn" type="button">משחק חדש</button>
+          <button class="btn btn-big btn-settings" id="summarySettingsBtn" type="button">שינוי הגדרות</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

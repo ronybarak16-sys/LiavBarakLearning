@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ענן שם המספר: זכר או נקבה?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../assets/home-button.css">
+</head>
+<body>
+
+  <!-- כפתור חזרה לדף הבית (עיצוב: ../assets/home-button.css) -->
+  <a class="lb-home-link" href="../index.html">
+    <svg viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+      <path d="M6 11.5 V22 H20 V11.5" fill="#F8C38D" stroke="#5B4636" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M11 22 V16.5 Q13 15 15 16.5 V22" fill="#A8D2F1" stroke="#5B4636" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M3 12.5 L13 4 L23 12.5" fill="none" stroke="#E07A72" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>לדף הבית</span>
+  </a>
+
+  <!-- ===================== רקע מצויר ===================== -->
+  <div class="background" aria-hidden="true">
+    <svg class="sun" viewBox="0 0 200 200">
+      <g class="sun-rays" stroke="#FFC93C" stroke-width="9" stroke-linecap="round">
+        <line x1="100" y1="8"   x2="100" y2="30"/>
+        <line x1="100" y1="170" x2="100" y2="192"/>
+        <line x1="8"   y1="100" x2="30"  y2="100"/>
+        <line x1="170" y1="100" x2="192" y2="100"/>
+        <line x1="35"  y1="35"  x2="51"  y2="51"/>
+        <line x1="149" y1="149" x2="165" y2="165"/>
+        <line x1="35"  y1="165" x2="51"  y2="149"/>
+        <line x1="149" y1="51"  x2="165" y2="35"/>
+      </g>
+      <circle cx="100" cy="100" r="54" fill="#FFD84D" stroke="#FFC22E" stroke-width="5"/>
+      <circle cx="82" cy="94" r="5.5" fill="#6B4F2A"/>
+      <circle cx="118" cy="94" r="5.5" fill="#6B4F2A"/>
+      <circle cx="72" cy="110" r="7" fill="#FFAE80" opacity=".6"/>
+      <circle cx="128" cy="110" r="7" fill="#FFAE80" opacity=".6"/>
+      <path d="M84 114 Q100 128 116 114" fill="none" stroke="#6B4F2A" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="rainbow" viewBox="0 0 200 100" preserveAspectRatio="none">
+      <g fill="none" stroke-width="7">
+        <path d="M4 100 A96 96 0 0 1 196 100"   stroke="#FF8A8A"/>
+        <path d="M11 100 A89 89 0 0 1 189 100"  stroke="#FFB870"/>
+        <path d="M18 100 A82 82 0 0 1 182 100"  stroke="#FFE170"/>
+        <path d="M25 100 A75 75 0 0 1 175 100"  stroke="#8FDB8F"/>
+        <path d="M32 100 A68 68 0 0 1 168 100"  stroke="#7EC8F2"/>
+        <path d="M39 100 A61 61 0 0 1 161 100"  stroke="#B99CF0"/>
+      </g>
+    </svg>
+
+    <div class="bg-cloud bc1"></div>
+    <div class="bg-cloud bc2"></div>
+    <div class="bg-cloud bc3"></div>
+    <div class="bg-cloud bc4"></div>
+
+    <div class="grass">
+      <svg class="grass-back" viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path d="M0 40 C120 10 240 30 360 22 S600 4 720 20 S900 30 1000 14 L1000 100 L0 100 Z" fill="#8FD47A"/>
+      </svg>
+      <svg class="grass-front" viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path d="M0 50 C150 30 300 52 450 40 S750 26 860 42 S960 46 1000 38 L1000 100 L0 100 Z" fill="#6CC25A"/>
+      </svg>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute">
+      <symbol id="flower" viewBox="0 0 40 60">
+        <path d="M20 26 L20 60" stroke="#3E9A3E" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 46 Q30 38 34 42 Q28 50 20 48" fill="#4DAF4D"/>
+        <g fill="currentColor">
+          <circle cx="20" cy="11" r="7"/>
+          <circle cx="29" cy="18" r="7"/>
+          <circle cx="26" cy="28" r="7"/>
+          <circle cx="14" cy="28" r="7"/>
+          <circle cx="11" cy="18" r="7"/>
+        </g>
+        <circle cx="20" cy="20" r="5.5" fill="#FFD84D" stroke="#F2B630" stroke-width="1.5"/>
+      </symbol>
+    </svg>
+    <div class="flowers">
+      <svg class="flower" style="--x:4%;  --s:1;    color:#FF8FC0"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:13%; --s:.8;   color:#FFD84D"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:22%; --s:1.1;  color:#B58BF0"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:33%; --s:.85;  color:#FF7B7B"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:45%; --s:.95;  color:#FF8FC0"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:56%; --s:.8;   color:#B58BF0"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:66%; --s:1.05; color:#FFD84D"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:77%; --s:.9;   color:#FF7B7B"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:87%; --s:1;    color:#FF8FC0"><use href="#flower"/></svg>
+      <svg class="flower" style="--x:95%; --s:.8;   color:#B58BF0"><use href="#flower"/></svg>
+    </div>
+  </div>
+
+  <!-- כפתור השתקה – תמיד גלוי -->
+  <button class="mute-btn" id="muteBtn" type="button" aria-label="השתקת צלילים">🔊</button>
+
+  <main class="app">
+
+    <!-- ===================== מסך 1: פתיחה ===================== -->
+    <section class="screen screen-welcome is-active" id="welcomeScreen">
+      <div class="card welcome-card">
+        <h1 class="welcome-title">ענן שם המספר: זכר או נקבה? ☁️</h1>
+        <p class="welcome-text">ספרו את הפריטים שבתוך הענן ובחרו האם אומרים אותם בזכר או בנקבה!</p>
+        <div class="welcome-example" aria-hidden="true">
+          <span>⚽⚽⚽</span>
+          <span class="example-chip nq">שְׁלוֹשָׁה כַּדּוּרִים</span>
+        </div>
+        <div class="mode-picker" role="radiogroup" aria-label="מה מתרגלים?">
+          <button class="mode-card" type="button" role="radio" data-mode="2" aria-checked="true">
+            <span class="mode-check" aria-hidden="true">✓</span>
+            <span class="mode-name">2 תשובות</span>
+            <span class="mode-desc">זכר או נקבה 🔤</span>
+          </button>
+          <button class="mode-card" type="button" role="radio" data-mode="4" aria-checked="false">
+            <span class="mode-check" aria-hidden="true">✓</span>
+            <span class="mode-name">4 תשובות</span>
+            <span class="mode-desc">ספירה וגם זכר או נקבה 🔢🔤</span>
+          </button>
+        </div>
+        <button class="btn btn-big btn-start" id="startBtn" type="button">התחל משחק</button>
+      </div>
+    </section>
+
+    <!-- ===================== מסך 2: משחק ===================== -->
+    <section class="screen screen-game" id="gameScreen">
+      <header class="card topbar">
+        <div class="topbar-row">
+          <div class="counter" id="counter">שאלה <span dir="ltr">1</span> מתוך <span dir="ltr">10</span></div>
+          <div class="topbar-actions">
+            <button class="btn btn-small" id="newGameBtn" type="button">משחק חדש</button>
+            <button class="btn btn-small btn-ghost" id="homeBtn" type="button">חזרה למסך הפתיחה</button>
+          </div>
+        </div>
+        <ol class="stars" id="stars" aria-label="כוכבים שנאספו"></ol>
+      </header>
+
+      <div class="cloud-wrap" id="cloudWrap">
+        <div class="cloud" id="cloud">
+          <svg class="cloud-shape" viewBox="0 0 340 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M62 178 C24 178 8 152 14 128 C20 104 42 94 58 96 C52 64 78 38 110 44 C124 16 168 8 194 30 C214 12 256 18 266 50 C300 46 326 72 320 102 C338 116 336 150 316 164 C304 176 290 178 278 178 Z"
+                  fill="#FFFFFF" stroke="#A8D8F5" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+          </svg>
+          <div class="cloud-content">
+            <div class="items" id="items"></div>
+            <div class="noun-label nq" id="nounLabel"></div>
+          </div>
+        </div>
+        <button class="btn hint-btn" id="hintBtn" type="button">💡 רמז</button>
+      </div>
+
+      <div class="card answer-panel">
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <div class="answers" id="answers"></div>
+      </div>
+    </section>
+
+    <!-- ===================== מסך 3: סיכום ===================== -->
+    <section class="screen screen-summary" id="summaryScreen">
+      <div class="card summary-card">
+        <h2 class="summary-title" id="summaryTitle"></h2>
+        <ol class="stars stars-summary" id="summaryStars" aria-label="הכוכבים שלי"></ol>
+        <p class="summary-score" id="summaryScore"></p>
+        <h3 class="review-title">מה תרגלנו היום:</h3>
+        <ul class="review-list" id="reviewList"></ul>
+        <button class="btn btn-big btn-start" id="summaryNewBtn" type="button">משחק חדש</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="items.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

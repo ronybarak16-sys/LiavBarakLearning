@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>משפחת המרובעים</title>
+
+  <!-- גופנים: Varela Round / Rubik (יש גיבוי מקומי ב-CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Varela+Round&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../assets/home-button.css">
+</head>
+<body>
+
+  <!-- כפתור חזרה לדף הבית (עיצוב: ../assets/home-button.css) -->
+  <a class="lb-home-link lb-home-link--bottom-right" href="../index.html" title="לדף הבית">
+    <svg viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+      <path d="M6 11.5 V22 H20 V11.5" fill="#F8C38D" stroke="#5B4636" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M11 22 V16.5 Q13 15 15 16.5 V22" fill="#A8D2F1" stroke="#5B4636" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M3 12.5 L13 4 L23 12.5" fill="none" stroke="#E07A72" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>לדף הבית</span>
+  </a>
+
+  <!-- ================= רקע מאויר (SVG + CSS בלבד) ================= -->
+  <div class="scenery" aria-hidden="true">
+    <svg class="svg-defs" width="0" height="0">
+      <defs>
+        <!-- פרח: עלי הכותרת בצבע currentColor -->
+        <symbol id="flower" viewBox="0 0 40 60">
+          <path d="M20 26 V60" stroke="#3a9d3a" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="13" cy="46" rx="7" ry="3.2" fill="#4cb84c" transform="rotate(-30 13 46)"/>
+          <ellipse cx="27" cy="40" rx="7" ry="3.2" fill="#4cb84c" transform="rotate(30 27 40)"/>
+          <g fill="currentColor">
+            <circle cx="20" cy="9.5" r="7"/>
+            <circle cx="28.1" cy="15.4" r="7"/>
+            <circle cx="25" cy="24.9" r="7"/>
+            <circle cx="15" cy="24.9" r="7"/>
+            <circle cx="11.9" cy="15.4" r="7"/>
+          </g>
+          <circle cx="20" cy="18" r="5.5" style="fill: var(--center, #ffd23f)"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- קשת בענן -->
+    <svg class="rainbow" viewBox="0 0 600 310">
+      <g fill="none" stroke-width="18">
+        <path d="M30 310 A270 270 0 0 1 570 310" stroke="#ff8a8a"/>
+        <path d="M48 310 A252 252 0 0 1 552 310" stroke="#ffb86b"/>
+        <path d="M66 310 A234 234 0 0 1 534 310" stroke="#ffe46b"/>
+        <path d="M84 310 A216 216 0 0 1 516 310" stroke="#8fe08a"/>
+        <path d="M102 310 A198 198 0 0 1 498 310" stroke="#7cc6ff"/>
+        <path d="M120 310 A180 180 0 0 1 480 310" stroke="#b39bff"/>
+      </g>
+    </svg>
+
+    <!-- שמש חייכנית -->
+    <svg class="sun" viewBox="0 0 200 200">
+      <g class="sun-rays" fill="#ffd93d">
+        <polygon points="100,2 110,38 90,38"/>
+        <polygon points="100,198 110,162 90,162"/>
+        <polygon points="2,100 38,90 38,110"/>
+        <polygon points="198,100 162,90 162,110"/>
+        <polygon points="31,31 58,50 50,58"/>
+        <polygon points="169,169 142,150 150,142"/>
+        <polygon points="169,31 150,58 142,50"/>
+        <polygon points="31,169 50,142 58,150"/>
+      </g>
+      <circle cx="100" cy="100" r="58" fill="#ffd93d"/>
+      <circle cx="100" cy="100" r="50" fill="#ffe36e"/>
+      <circle cx="82" cy="92" r="6" fill="#7a4b12"/>
+      <circle cx="118" cy="92" r="6" fill="#7a4b12"/>
+      <circle cx="72" cy="112" r="8" fill="#ffab7a" opacity="0.7"/>
+      <circle cx="128" cy="112" r="8" fill="#ffab7a" opacity="0.7"/>
+      <path d="M82 114 Q100 132 118 114" stroke="#7a4b12" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <!-- עננים נעים -->
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+
+    <!-- דשא (מעל הקשת) -->
+    <svg class="grass" viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0 70 Q180 20 360 60 T720 55 T1080 50 T1440 60 V200 H0 Z" fill="#8fdc6a"/>
+      <path d="M0 110 Q240 70 480 100 T960 95 T1440 100 V200 H0 Z" fill="#6cc94f"/>
+    </svg>
+
+    <!-- פרחים צבעוניים על הדשא -->
+    <div class="flowers">
+      <svg class="flower" style="left:3%;  bottom:2%;  color:#ff8fc8"><use href="#flower"/></svg>
+      <svg class="flower" style="left:11%; bottom:7%;  color:#ffd23f; --center:#ff9a3c"><use href="#flower"/></svg>
+      <svg class="flower" style="left:19%; bottom:1%;  color:#b58cff"><use href="#flower"/></svg>
+      <svg class="flower" style="left:28%; bottom:6%;  color:#ff7a7a"><use href="#flower"/></svg>
+      <svg class="flower" style="left:37%; bottom:0%;  color:#ff8fc8"><use href="#flower"/></svg>
+      <svg class="flower" style="left:46%; bottom:5%;  color:#ffd23f; --center:#ff9a3c"><use href="#flower"/></svg>
+      <svg class="flower" style="left:55%; bottom:1%;  color:#b58cff"><use href="#flower"/></svg>
+      <svg class="flower" style="left:64%; bottom:7%;  color:#ff7a7a"><use href="#flower"/></svg>
+      <svg class="flower" style="left:73%; bottom:2%;  color:#ff8fc8"><use href="#flower"/></svg>
+      <svg class="flower" style="left:82%; bottom:6%;  color:#b58cff"><use href="#flower"/></svg>
+      <svg class="flower" style="left:91%; bottom:1%;  color:#ffd23f; --center:#ff9a3c"><use href="#flower"/></svg>
+    </div>
+  </div>
+
+  <!-- כפתור השתקה – תמיד גלוי בפינה -->
+  <button id="mute-btn" class="mute-btn" type="button" aria-label="השתקת צלילים">🔊</button>
+
+  <!-- קונפטי -->
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <main class="app">
+
+    <!-- ================= מסך ראשי: בחירת משחק ================= -->
+    <section id="screen-home" class="screen active">
+      <div class="panel home-panel">
+        <h1 class="title">משפחת המרובעים 🔷</h1>
+        <p class="lead">בוחרים משחק ומכירים את הצלעות, הזוויות והתכונות של כל המרובעים.</p>
+
+        <div class="game-cards">
+          <button class="game-card gc-1" type="button" data-game="1">
+            <svg class="gc-art" viewBox="0 0 120 90" aria-hidden="true">
+              <polygon points="44,12 70,45 44,78 18,45" fill="#e2d4ff" stroke="#7d5fd6" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="76" cy="38" r="20" fill="rgba(255,255,255,0.55)" stroke="#5a4bc4" stroke-width="5"/>
+              <path d="M90 52 L106 70" stroke="#5a4bc4" stroke-width="8" stroke-linecap="round"/>
+              <text x="76" y="45" text-anchor="middle" font-size="20" font-weight="700" fill="#5a4bc4" font-family="Rubik, Arial">?</text>
+            </svg>
+            <span class="gc-title">בלש המרובעים 🔍</span>
+            <span class="gc-desc">קוראים רמזים ומגלים איזה מרובע מסתתר</span>
+          </button>
+
+          <button class="game-card gc-2" type="button" data-game="2">
+            <svg class="gc-art" viewBox="0 0 120 90" aria-hidden="true">
+              <rect x="8" y="30" width="30" height="30" fill="#ffd6e8" stroke="#d95c94" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="46" y="34" width="34" height="22" fill="#d3ecff" stroke="#4a8fd0" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="92,58 98,34 108,34 116,58" fill="#fff0a8" stroke="#c99a12" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="34" cy="26" r="10" fill="#5fd07c"/>
+              <path d="M29 26 l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="76" cy="28" r="10" fill="#5fd07c"/>
+              <path d="M71 28 l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="gc-title">מרובעים בתכונה ✅</span>
+            <span class="gc-desc">מוצאים את כל המרובעים שיש להם תכונה מסוימת</span>
+          </button>
+
+          <button class="game-card gc-3" type="button" data-game="3">
+            <svg class="gc-art" viewBox="0 0 120 90" aria-hidden="true">
+              <polygon points="22,62 38,26 82,26 66,62" fill="#c8f2d6" stroke="#3c9f63" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="96" cy="26" r="13" fill="#5fd07c"/>
+              <path d="M89 26 l5 5 l9 -10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="96" cy="62" r="13" fill="#ffad5c"/>
+              <path d="M90 56 l12 12 M102 56 l-12 12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+            <span class="gc-title">נכון או לא נכון? 🤔</span>
+            <span class="gc-desc">בודקים אם הטענה על הצורה נכונה</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= מסך משחק (משותף לשלושת המשחקים) ================= -->
+    <section id="screen-game" class="screen">
+      <div class="panel game-panel">
+        <header class="topbar">
+          <button class="btn btn-blue btn-small home-btn" type="button">חזרה למשפחת המרובעים 🏠</button>
+          <span id="game-title" class="pill pill-title"></span>
+          <span class="pill pill-count">שאלה <span dir="ltr" id="q-num">1</span> מתוך <span dir="ltr">10</span></span>
+          <div id="meter" class="meter" role="img"></div>
+        </header>
+
+        <div id="play" class="play"></div>
+
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+
+        <div class="actions">
+          <button id="btn-hint" class="btn btn-yellow btn-small" type="button">💡 רמז</button>
+          <button id="btn-check" class="btn btn-green" type="button">בדוק בחירה ✔️</button>
+          <button id="btn-next" class="btn btn-green" type="button" hidden>לשאלה הבאה ⬅️</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= מסך סיכום ================= -->
+    <section id="screen-summary" class="screen">
+      <div class="panel summary-panel">
+        <div id="sum-game" class="sum-game"></div>
+        <h2 id="sum-title" class="sum-title"></h2>
+        <div id="sum-stars" class="sum-stars"></div>
+        <p class="sum-line">ענית נכון בניסיון הראשון על <span dir="ltr" id="sum-gold">0</span> מתוך <span dir="ltr">10</span> שאלות</p>
+
+        <div class="reminder">
+          <div class="reminder-title">תזכורת: המרובעים והתכונות שלהם 📐</div>
+          <div id="reminder-grid" class="reminder-grid"></div>
+        </div>
+
+        <div class="sum-buttons">
+          <button id="btn-again" class="btn btn-green" type="button">שחק שוב 🔄</button>
+          <button class="btn btn-blue home-btn" type="button">חזרה למשפחת המרובעים 🏠</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- נטען בתגית רגילה (בלי fetch ובלי modules) כדי שהמשחק ייפתח ישירות מהקובץ -->
+  <script src="shapes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

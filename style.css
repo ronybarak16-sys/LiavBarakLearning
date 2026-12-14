@@ -155,7 +155,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* הכותרת יושבת בתוך פנים הקשת, מעל העננים */
 .hero-title {
   position: absolute;
-  top: 51%;
+  top: 48%;
   left: 0;
   right: 0;
   margin: 0;
@@ -170,19 +170,60 @@ img { display: block; max-width: 100%; height: auto; }
   text-shadow: 0 0 5px #fff, 0 0 12px #fff, 0 0 22px rgba(255, 255, 255, 0.9);
 }
 .t-name {
-  font-size: max(1.75rem, calc(var(--rw) * 0.08));
+  font-size: max(2rem, calc(var(--rw) * 0.092));
 }
 .t-role {
   margin-top: 0.1em;
-  font-size: max(1rem, calc(var(--rw) * 0.043));
+  font-size: max(1.12rem, calc(var(--rw) * 0.05));
   font-weight: 600;
   color: #5A4A8A;
+}
+
+/* שורת המשנה והטלפון – באותה שורה כשיש מקום */
+.hero-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 14px;
+  margin-top: clamp(2px, 0.6vh, 6px);
+}
+
+.hero-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 2px 6px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 12px;
+}
+.hero-phone span[dir] {
+  border-bottom: 1.5px dashed rgba(91, 70, 54, 0.45);
+}
+.hero-phone:hover { color: var(--ink); }
+.hero-phone:hover span[dir] { border-bottom-style: solid; }
+.hero-phone-icon {
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  fill: #B9E0A5;
+  stroke: var(--pencil);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  background: var(--paper);
+  border: 1.5px solid rgba(91, 70, 54, 0.45);
+  border-radius: 50% 46% 52% 48% / 48% 54% 46% 52%;
+  box-sizing: content-box;
 }
 
 .hero-sub {
   position: relative;
   display: inline-block;
-  margin: clamp(2px, 0.6vh, 6px) auto 0;
+  margin: 0;
   padding: 3px 16px;
   font-size: clamp(0.95rem, 0.75rem + 0.6vw, 1.15rem);
   color: var(--ink-soft);

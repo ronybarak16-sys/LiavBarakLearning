@@ -72,6 +72,14 @@ const GAMES = [
     alt: "שתי קוביות משחק וכוכבים",
   },
   {
+    name: "משפחת המרובעים",
+    subject: "math",
+    description: "מכירים את הצלעות, הזוויות והתכונות של הריבוע, המלבן, המעוין ושאר המרובעים.",
+    path: "משפחת המרובעים/index.html",
+    illustration: "assets/illustrations/quadrilaterals.svg",
+    alt: "ריבוע ורוד, מעוין סגול וטרפז צהוב על גבעת דשא",
+  },
+  {
     name: "ABC – לומדים אותיות באנגלית",
     subject: "english",
     description: "מתאימים אות גדולה לקטנה, שומעים צלילים ומבדילים בין b, d, p, q.",
@@ -80,12 +88,28 @@ const GAMES = [
     alt: "קוביות צעצוע עם האותיות A, B, C",
   },
   {
-    name: "משחק זיכרון באנגלית",
+    name: "זיכרון באנגלית – תמונה ומילה",
     subject: "english",
     description: "הופכים קלפים ומתאימים לכל תמונה את המילה שלה באנגלית.",
-    path: "משחק זיכרון באנגלית/index.html",
+    path: "משחק זיכרון באנגלית- תמונה ומילה/index.html",
     illustration: "assets/illustrations/memory-en.svg",
     alt: "קלפי זיכרון: תפוח והמילה apple",
+  },
+  {
+    name: "זיכרון באנגלית – מספרים",
+    subject: "english",
+    description: "הופכים קלפים ומתאימים כל מספר למילה שלו באנגלית – three = 3.",
+    path: "משחק זיכרון באנגלית- מספרים/index.html",
+    illustration: "assets/illustrations/memory-numbers.svg",
+    alt: "קלף עם המילה three וקלף עם הספרה 3 ושלושה תפוחים",
+  },
+  {
+    name: "מי בתמונה – כינויי גוף באנגלית",
+    subject: "english",
+    description: "מסתכלים מי מדבר ועל מי, ובוחרים את כינוי הגוף: I, you, he, she, we, they.",
+    path: "מי בתמונה- כינויי גוף באנגלית/index.html",
+    illustration: "assets/illustrations/pronouns.svg",
+    alt: "ילד בבועת דיבור אומר she ומצביע על ילדה מוארת",
   },
   {
     name: "טריוויה – אוצר מילים באנגלית",
@@ -112,12 +136,44 @@ const GAMES = [
     alt: "קלף עם ציור של דג וקלף עם המילה דָּג",
   },
   {
+    name: "זהה את הניקוד",
+    subject: "nikud",
+    description: "מקשיבים לצליל ומחברים בקו לסימן הניקוד, או מזהים את הניקוד במילה.",
+    path: "זהה את הניקוד/index.html",
+    illustration: "assets/illustrations/niqqud-id.svg",
+    alt: "כרטיס רמקול מחובר בקו לכרטיס עם האות א' וחיריק",
+  },
+  {
     name: "טריוויה של מילים נרדפות",
     subject: "hebrew",
     description: "בוחרים את המילה שאומרת את אותו הדבר ומעשירים את השפה.",
     path: "טריוויה מילים נרדפות/index.html",
     illustration: "assets/illustrations/synonyms.svg",
     alt: "שתי בועות דיבור: שָׂמֵחַ שווה עַלִּיז",
+  },
+  {
+    name: "טריוויה הפכים",
+    subject: "hebrew",
+    description: "בוחרים את המילה שאומרת את ההפך – גָּדוֹל או קָטָן? יוֹם או לַיְלָה?",
+    path: "טריוויה הפכים/index.html",
+    illustration: "assets/illustrations/antonyms.svg",
+    alt: "שתי בועות דיבור עם חץ ביניהן: גָּדוֹל הפוך מ-קָטָן",
+  },
+  {
+    name: "ענן שם המספר: זכר או נקבה?",
+    subject: "hebrew",
+    description: "סופרים את הפריטים שבענן ובוחרים: שלושה כדורים או שלוש כוסות?",
+    path: "ענן שם המספר- זכר ונקבה/index.html",
+    illustration: "assets/illustrations/number-cloud.svg",
+    alt: "ענן ובו שלושה כדורים, ומתחתיו המילים שלושה ושלוש",
+  },
+  {
+    name: "כתיבת מספרים באנגלית",
+    subject: "english",
+    description: "רואים ספרה, שומעים אותה באנגלית, וכותבים את המילה באותיות!",
+    path: "כתיבת מספרים באנגלית/index.html",
+    illustration: "assets/illustrations/number-words.svg",
+    alt: "הספרה 3 ומתחתיה אריחי האותיות three",
   },
 ];
 
@@ -276,7 +332,11 @@ function setFilter(key, fromUser) {
 }
 
 function init() {
-  GAMES.forEach((game, i) => gridEl.append(buildCard(game, i)));
+  // מציגים את המשחקים מקובצים לפי נושא, בסדר של SUBJECTS
+  // (בתוך כל נושא נשמר הסדר שבו הם כתובים ב-GAMES)
+  const order = SUBJECTS.map((s) => s.key);
+  const sorted = [...GAMES].sort((a, b) => order.indexOf(a.subject) - order.indexOf(b.subject));
+  sorted.forEach((game, i) => gridEl.append(buildCard(game, i)));
   buildFilters();
   setFilter(location.hash.slice(1) || ALL, false);
   document.getElementById("year").textContent = new Date().getFullYear();

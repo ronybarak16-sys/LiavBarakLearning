@@ -4,6 +4,19 @@
    אף מילה ואף אימוג'י לא חוזרים בין הרמות.
    ========================================================= */
 
+/* נושאים שאפשר לבחור במסך הנושאים (מילים מכל הרמות יחד) */
+const TOPICS = [
+  { id: "animals",   name: "בעלי חיים",       emoji: "🐶" },
+  { id: "food",      name: "אוכל",            emoji: "🍎" },
+  { id: "school",    name: "בית ספר",         emoji: "🎒" },
+  { id: "home",      name: "בבית",            emoji: "🏠" },
+  { id: "clothes",   name: "בגדים",           emoji: "👕" },
+  { id: "nature",    name: "טבע",             emoji: "🌳" },
+  { id: "transport", name: "כלי תחבורה",      emoji: "🚗" },
+  { id: "toys",      name: "צעצועים ומשחקים", emoji: "🧸" },
+  { id: "music",     name: "מוזיקה",          emoji: "🎸" }
+];
+
 const WORD_BANK = {
   /* ---------- רמה 1 – קל: מילים קצרות ומוכרות ---------- */
   1: [
@@ -44,7 +57,16 @@ const WORD_BANK = {
     { word: "sock",   emoji: "🧦", he: "גרב",      category: "clothes" },
     { word: "dress",  emoji: "👗", he: "שמלה",     category: "clothes" },
     { word: "kite",   emoji: "🪁", he: "עפיפון",   category: "toys" },
-    { word: "drum",   emoji: "🥁", he: "תוף",      category: "music" }
+    { word: "drum",   emoji: "🥁", he: "תוף",      category: "music" },
+    { word: "shoe",   emoji: "👟", he: "נעל",      category: "clothes" },
+    { word: "cap",    emoji: "🧢", he: "כובע מצחייה", category: "clothes" },
+    { word: "coat",   emoji: "🧥", he: "מעיל",     category: "clothes" },
+    { word: "tie",    emoji: "👔", he: "עניבה",    category: "clothes" },
+    { word: "taxi",   emoji: "🚕", he: "מונית",    category: "transport" },
+    { word: "truck",  emoji: "🚚", he: "משאית",    category: "transport" },
+    { word: "ball",   emoji: "⚽", he: "כדור",     category: "toys" },
+    { word: "teddy",  emoji: "🧸", he: "דובי",     category: "toys" },
+    { word: "chair",  emoji: "🪑", he: "כיסא",     category: "home" }
   ],
 
   /* ---------- רמה 2 – בינוני: מילים יומיומיות, ארוכות יותר ---------- */
@@ -86,7 +108,22 @@ const WORD_BANK = {
     { word: "piano",    emoji: "🎹", he: "פסנתר",      category: "music" },
     { word: "rainbow",  emoji: "🌈", he: "קשת בענן",   category: "nature" },
     { word: "cloud",    emoji: "☁️", he: "ענן",        category: "nature" },
-    { word: "snowman",  emoji: "⛄", he: "איש שלג",    category: "nature" }
+    { word: "snowman",  emoji: "⛄", he: "איש שלג",    category: "nature" },
+    { word: "ruler",    emoji: "📏", he: "סרגל",       category: "school" },
+    { word: "crayon",   emoji: "🖍️", he: "צבע פסטל",   category: "school" },
+    { word: "notebook", emoji: "📓", he: "מחברת",      category: "school" },
+    { word: "globe",    emoji: "🌍", he: "גלובוס",     category: "school" },
+    { word: "jeans",    emoji: "👖", he: "ג'ינס",      category: "clothes" },
+    { word: "scarf",    emoji: "🧣", he: "צעיף",       category: "clothes" },
+    { word: "gloves",   emoji: "🧤", he: "כפפות",      category: "clothes" },
+    { word: "boot",     emoji: "👢", he: "מגף",        category: "clothes" },
+    { word: "scooter",  emoji: "🛴", he: "קורקינט",    category: "transport" },
+    { word: "sofa",     emoji: "🛋️", he: "ספה",        category: "home" },
+    { word: "broom",    emoji: "🧹", he: "מטאטא",      category: "home" },
+    { word: "radio",    emoji: "📻", he: "רדיו",       category: "music" },
+    { word: "puzzle",   emoji: "🧩", he: "פאזל",       category: "toys" },
+    { word: "dice",     emoji: "🎲", he: "קובייה",     category: "toys" },
+    { word: "robot",    emoji: "🤖", he: "רובוט",      category: "toys" }
   ],
 
   /* ---------- רמה 3 – קשה: אוצר מילים עשיר יותר ---------- */
@@ -129,6 +166,14 @@ const WORD_BANK = {
     { word: "watermelon",  emoji: "🍉", he: "אבטיח",      category: "food" },
     { word: "pretzel",     emoji: "🥨", he: "בייגלה",     category: "food" },
     { word: "coconut",     emoji: "🥥", he: "קוקוס",      category: "food" },
-    { word: "trophy",      emoji: "🏆", he: "גביע",       category: "sports" }
+    { word: "trophy",      emoji: "🏆", he: "גביע",       category: "toys" },
+    { word: "computer",    emoji: "💻", he: "מחשב",       category: "school" },
+    { word: "calculator",  emoji: "🧮", he: "חשבונייה",   category: "school" },
+    { word: "paperclip",   emoji: "📎", he: "מהדק",       category: "school" },
+    { word: "palette",     emoji: "🎨", he: "פלטת צבעים", category: "school" },
+    { word: "ambulance",   emoji: "🚑", he: "אמבולנס",    category: "transport" },
+    { word: "motorcycle",  emoji: "🏍️", he: "אופנוע",     category: "transport" },
+    { word: "headphones",  emoji: "🎧", he: "אוזניות",    category: "music" },
+    { word: "basketball",  emoji: "🏀", he: "כדורסל",     category: "toys" }
   ]
 };

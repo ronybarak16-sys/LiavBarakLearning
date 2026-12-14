@@ -110,7 +110,7 @@ const QUESTION_BANKS = {
     { word: "להיעלם",   answer: "להתנדף",     distractors: ["להופיע", "להסתתר", "לברוח"] },
     { word: "מעורפל",   answer: "עמום",       distractors: ["ברור", "אפור", "רטוב"] },
     { word: "מפואר",    answer: "מהודר",      distractors: ["צנוע", "גדול", "ישן"] },
-    { word: "צנוע",     answer: "עניו",       distractors: ["יהיר", "ביישן", "שקט"] },
+    { word: "צנוע",     answer: "ענו",       distractors: ["יהיר", "ביישן", "שקט"] },
     { word: "יהיר",     answer: "שחצן",       distractors: ["צנוע", "אמיץ", "חכם"] },
     { word: "עצלן",     answer: "בטלן",       distractors: ["חרוץ", "עייף", "איטי"] },
     { word: "חרוץ",     answer: "שקדן",       distractors: ["עצלן", "חכם", "מהיר"] },

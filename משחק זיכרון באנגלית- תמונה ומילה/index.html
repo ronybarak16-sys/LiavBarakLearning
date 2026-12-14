@@ -11,8 +11,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Rubik:wght@400;500;700&family=Varela+Round&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../assets/home-button.css">
 </head>
 <body>
+
+  <!-- כפתור חזרה לדף הבית (עיצוב: ../assets/home-button.css) -->
+  <a class="lb-home-link" href="../index.html">
+    <svg viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+      <path d="M6 11.5 V22 H20 V11.5" fill="#F8C38D" stroke="#5B4636" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M11 22 V16.5 Q13 15 15 16.5 V22" fill="#A8D2F1" stroke="#5B4636" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M3 12.5 L13 4 L23 12.5" fill="none" stroke="#E07A72" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>לדף הבית</span>
+  </a>
 
   <!-- ================= רקע מאויר (SVG + CSS בלבד) ================= -->
   <div class="scenery" aria-hidden="true">
@@ -124,6 +135,19 @@
       </div>
     </section>
 
+    <!-- ================= מסך 1א: בחירת נושא ================= -->
+    <section id="screen-topics" class="screen">
+      <div class="panel levels-panel">
+        <h2 class="screen-title">בחרו נושא</h2>
+        <button class="topic-card topic-mixed" type="button" data-topic="mixed">
+          <span class="topic-emoji">🎲</span>
+          <span class="topic-name">הכל מעורב – לפי רמות</span>
+        </button>
+        <div id="topic-list" class="topic-list"></div>
+        <button id="btn-topics-back" class="btn btn-blue btn-small" type="button">חזרה למסך הפתיחה</button>
+      </div>
+    </section>
+
     <!-- ================= מסך 2: בחירת רמה ================= -->
     <section id="screen-levels" class="screen">
       <div class="panel levels-panel">
@@ -142,7 +166,7 @@
             <span class="level-name">רמה 3 – קשה</span>
           </button>
         </div>
-        <button id="btn-levels-back" class="btn btn-blue btn-small" type="button">חזרה למסך הפתיחה</button>
+        <button id="btn-levels-back" class="btn btn-blue btn-small" type="button">חזרה לבחירת נושא</button>
       </div>
     </section>
 
