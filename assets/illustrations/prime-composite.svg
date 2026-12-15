@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+<defs>
+  <filter id="r" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="11" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.05" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+  <filter id="t" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="2" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<style>
+  .o{stroke:#5B4636;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+  .l{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  text{font-family:'Varela Round','Arial Rounded MT Bold',Arial,sans-serif;font-weight:700;fill:#4A3B5C;text-anchor:middle}
+  .he{font-family:'Noto Sans Hebrew','Arial Hebrew',Arial,sans-serif}
+  .en{font-family:Andika,'Century Gothic','Comic Sans MS',Arial,sans-serif}
+</style>
+<g filter="url(#r)"><path class="o" fill="#B5DFA0" d="M7.0 162 C47.68 143 74.8 138 120 139 S192.32 143 233.0 162 Z"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M47 150 l-2 -6 M51 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M73 150 l-2 -6 M77 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M99 150 l-2 -6 M103 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M125 150 l-2 -6 M129 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M151 150 l-2 -6 M155 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M177 150 l-2 -6 M181 150 l1 -7"/><path class="l" d="M24 150 Q26.0 142.5 24 135.0" stroke="#7DBA68" stroke-width="2.2"/><ellipse cx="28.0" cy="145.0" rx="3.6" ry="1.8" fill="#7DBA68" transform="rotate(-30 28.0 145.0)"/><circle cx="24.0" cy="130.6" r="3.6" fill="#F7B8CF" stroke="#5B4636" stroke-width="1.2"/><circle cx="28.2" cy="133.6" r="3.6" fill="#F7B8CF" stroke="#5B4636" stroke-width="1.2"/><circle cx="26.6" cy="138.6" r="3.6" fill="#F7B8CF" stroke="#5B4636" stroke-width="1.2"/><circle cx="21.4" cy="138.6" r="3.6" fill="#F7B8CF" stroke="#5B4636" stroke-width="1.2"/><circle cx="19.8" cy="133.6" r="3.6" fill="#F7B8CF" stroke="#5B4636" stroke-width="1.2"/><circle cx="24" cy="135.0" r="2.6" fill="#F6C945" stroke="#5B4636" stroke-width="1"/><path class="l" d="M216 150 Q218.0 142.5 216 135.0" stroke="#7DBA68" stroke-width="2.2"/><ellipse cx="220.0" cy="145.0" rx="3.6" ry="1.8" fill="#7DBA68" transform="rotate(-30 220.0 145.0)"/><circle cx="216.0" cy="130.6" r="3.6" fill="#A9D3F2" stroke="#5B4636" stroke-width="1.2"/><circle cx="220.2" cy="133.6" r="3.6" fill="#A9D3F2" stroke="#5B4636" stroke-width="1.2"/><circle cx="218.6" cy="138.6" r="3.6" fill="#A9D3F2" stroke="#5B4636" stroke-width="1.2"/><circle cx="213.4" cy="138.6" r="3.6" fill="#A9D3F2" stroke="#5B4636" stroke-width="1.2"/><circle cx="211.8" cy="133.6" r="3.6" fill="#A9D3F2" stroke="#5B4636" stroke-width="1.2"/><circle cx="216" cy="135.0" r="2.6" fill="#F6C945" stroke="#5B4636" stroke-width="1"/></g>
+<g filter="url(#r)">
+  <rect class="o" x="26" y="54" width="27" height="27" rx="5" fill="#F7B8CF"/>
+  <rect class="o" x="58" y="54" width="27" height="27" rx="5" fill="#F7B8CF"/>
+  <rect class="o" x="90" y="54" width="27" height="27" rx="5" fill="#F7B8CF"/>
+  <rect class="o" x="26" y="86" width="27" height="27" rx="5" fill="#FBE38E"/>
+  <rect class="o" x="58" y="86" width="27" height="27" rx="5" fill="#FBE38E"/>
+  <rect class="o" x="90" y="86" width="27" height="27" rx="5" fill="#FBE38E"/>
+  <polygon class="o" points="178,34 214,50 178,67 142,50" fill="#E9E0FF"/>
+  <polygon class="o" points="142,50 178,67 178,113 142,95" fill="#CDBDEB"/>
+  <polygon class="o" points="214,50 178,67 178,113 214,95" fill="#A9D3F2"/>
+</g>
+<g filter="url(#t)">
+  <text transform="matrix(.9 .43 0 1 160 92)" font-size="30">7</text>
+</g>
+</svg>

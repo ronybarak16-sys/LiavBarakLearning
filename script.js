@@ -80,6 +80,22 @@ const GAMES = [
     alt: "ריבוע ורוד, מעוין סגול וטרפז צהוב על גבעת דשא",
   },
   {
+    name: "מספרים ראשוניים ופריקים",
+    subject: "math",
+    description: "מסדרים קוביות במלבנים ומטילים קובייה כדי לגלות: ראשוני או פריק?",
+    path: "מספרים ראשוניים ופריקים/index.html",
+    illustration: "assets/illustrations/prime-composite.svg",
+    alt: "מלבן של שש קוביות צבעוניות וקובייה עם המספר 7",
+  },
+  {
+    name: "בעיות מילוליות בחילוק",
+    subject: "math",
+    description: "קוראים סיפור קצר, מחלקים לקבוצות שוות ומגלים איזה תרגיל מתאים.",
+    path: "בעיות מילוליות בחילוק/index.html",
+    illustration: "assets/illustrations/word-problems.svg",
+    alt: "דף סיפור עם סימן חילוק, ומתחתיו שלושה סלים עם שני תפוחים בכל סל",
+  },
+  {
     name: "ABC – לומדים אותיות באנגלית",
     subject: "english",
     description: "מתאימים אות גדולה לקטנה, שומעים צלילים ומבדילים בין b, d, p, q.",

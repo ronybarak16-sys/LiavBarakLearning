@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>בעיות מילוליות בחילוק</title>
+
+  <!-- גופנים עגולים בעברית (יש גיבוי מקומי ב-CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Varela+Round&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/home-button.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- כפתור חזרה לדף הבית (עיצוב: ../assets/home-button.css) -->
+  <a class="lb-home-link" href="../index.html">
+    <svg viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+      <path d="M6 11.5 V22 H20 V11.5" fill="#F8C38D" stroke="#5B4636" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M11 22 V16.5 Q13 15 15 16.5 V22" fill="#A8D2F1" stroke="#5B4636" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M3 12.5 L13 4 L23 12.5" fill="none" stroke="#E07A72" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>לדף הבית</span>
+  </a>
+
+  <!-- ================= רקע מאויר (SVG + CSS בלבד) ================= -->
+  <div class="scenery" aria-hidden="true">
+    <svg class="svg-defs" width="0" height="0">
+      <defs>
+        <!-- פרח: עלי הכותרת בצבע currentColor -->
+        <symbol id="flower" viewBox="0 0 40 60">
+          <path d="M20 26 V60" stroke="#3a9d3a" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="13" cy="46" rx="7" ry="3.2" fill="#4cb84c" transform="rotate(-30 13 46)"/>
+          <ellipse cx="27" cy="40" rx="7" ry="3.2" fill="#4cb84c" transform="rotate(30 27 40)"/>
+          <g fill="currentColor">
+            <circle cx="20" cy="9.5" r="7"/>
+            <circle cx="28.1" cy="15.4" r="7"/>
+            <circle cx="25" cy="24.9" r="7"/>
+            <circle cx="15" cy="24.9" r="7"/>
+            <circle cx="11.9" cy="15.4" r="7"/>
+          </g>
+          <circle cx="20" cy="18" r="5.5" style="fill: var(--center, #ffd23f)"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- קשת בענן -->
+    <svg class="rainbow" viewBox="0 0 600 310">
+      <g fill="none" stroke-width="18">
+        <path d="M30 310 A270 270 0 0 1 570 310" stroke="#ff8a8a"/>
+        <path d="M48 310 A252 252 0 0 1 552 310" stroke="#ffb86b"/>
+        <path d="M66 310 A234 234 0 0 1 534 310" stroke="#ffe46b"/>
+        <path d="M84 310 A216 216 0 0 1 516 310" stroke="#8fe08a"/>
+        <path d="M102 310 A198 198 0 0 1 498 310" stroke="#7cc6ff"/>
+        <path d="M120 310 A180 180 0 0 1 480 310" stroke="#b39bff"/>
+      </g>
+    </svg>
+
+    <!-- שמש חייכנית -->
+    <svg class="sun" viewBox="0 0 200 200">
+      <g class="sun-rays" fill="#ffd93d">
+        <polygon points="100,2 110,38 90,38"/>
+        <polygon points="100,198 110,162 90,162"/>
+        <polygon points="2,100 38,90 38,110"/>
+        <polygon points="198,100 162,90 162,110"/>
+        <polygon points="31,31 58,50 50,58"/>
+        <polygon points="169,169 142,150 150,142"/>
+        <polygon points="169,31 150,58 142,50"/>
+        <polygon points="31,169 50,142 58,150"/>
+      </g>
+      <circle cx="100" cy="100" r="58" fill="#ffd93d"/>
+      <circle cx="100" cy="100" r="50" fill="#ffe36e"/>
+      <circle cx="82" cy="92" r="6" fill="#7a4b12"/>
+      <circle cx="118" cy="92" r="6" fill="#7a4b12"/>
+      <circle cx="72" cy="112" r="8" fill="#ffab7a" opacity="0.7"/>
+      <circle cx="128" cy="112" r="8" fill="#ffab7a" opacity="0.7"/>
+      <path d="M82 114 Q100 132 118 114" stroke="#7a4b12" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <!-- עננים נעים -->
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+
+    <!-- דשא -->
+    <svg class="grass" viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0 70 Q180 20 360 60 T720 55 T1080 50 T1440 60 V200 H0 Z" fill="#8fdc6a"/>
+      <path d="M0 110 Q240 70 480 100 T960 95 T1440 100 V200 H0 Z" fill="#6cc94f"/>
+    </svg>
+
+    <!-- פרחים צבעוניים על הדשא -->
+    <div class="flowers">
+      <svg class="flower" style="left:3%;  bottom:2%;  color:#ff8fc8"><use href="#flower"/></svg>
+      <svg class="flower" style="left:11%; bottom:7%;  color:#ffd23f; --center:#ff9a3c"><use href="#flower"/></svg>
+      <svg class="flower" style="left:19%; bottom:1%;  color:#b58cff"><use href="#flower"/></svg>
+      <svg class="flower" style="left:28%; bottom:6%;  color:#ff7a7a"><use href="#flower"/></svg>
+      <svg class="flower" style="left:37%; bottom:0%;  color:#ff8fc8"><use href="#flower"/></svg>
+      <svg class="flower" style="left:46%; bottom:5%;  color:#ffd23f; --center:#ff9a3c"><use href="#flower"/></svg>
+      <svg class="flower" style="left:55%; bottom:1%;  color:#b58cff"><use href="#flower"/></svg>
+      <svg class="flower" style="left:64%; bottom:7%;  color:#ff7a7a"><use href="#flower"/></svg>
+      <svg class="flower" style="left:73%; bottom:2%;  color:#ff8fc8"><use href="#flower"/></svg>
+      <svg class="flower" style="left:82%; bottom:6%;  color:#b58cff"><use href="#flower"/></svg>
+      <svg class="flower" style="left:91%; bottom:1%;  color:#ffd23f; --center:#ff9a3c"><use href="#flower"/></svg>
+    </div>
+  </div>
+
+  <!-- כפתור השתקה – תמיד גלוי בפינה -->
+  <button id="mute-btn" class="mute-btn" type="button" aria-label="השתקת צלילים">🔊</button>
+
+  <!-- קונפטי -->
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <main class="app">
+
+    <!-- ================= מסך פתיחה ================= -->
+    <section id="screen-start" class="screen active">
+      <div class="panel start-panel">
+        <div class="start-emojis" aria-hidden="true">🍎 🍬 🎈</div>
+        <h1 class="title"><span class="title-text">בעיות מילוליות בחילוק</span> <span class="emoji">🍪</span></h1>
+        <p class="lead">קוראים, מחלקים, ופותרים צעד אחרי צעד.</p>
+        <button id="btn-start" class="btn btn-green btn-big" type="button">התחל משחק</button>
+      </div>
+    </section>
+
+    <!-- ================= בחירת משחק ================= -->
+    <section id="screen-select" class="screen">
+      <div class="panel select-panel">
+        <h2 class="screen-title">באיזה משחק נשחק?</h2>
+        <div class="game-cards">
+          <button class="game-card card-share" type="button" data-game="1">
+            <svg class="card-art" viewBox="0 0 240 110" aria-hidden="true">
+              <g stroke-width="4" fill="#fff">
+                <ellipse cx="42" cy="72" rx="36" ry="30" stroke="#ff9ec7"/>
+                <ellipse cx="120" cy="72" rx="36" ry="30" stroke="#b39bff"/>
+                <ellipse cx="198" cy="72" rx="36" ry="30" stroke="#ffcf6b"/>
+              </g>
+              <g font-size="24" text-anchor="middle">
+                <text x="29" y="81">🍪</text><text x="55" y="81">🍪</text>
+                <text x="107" y="81">🍪</text><text x="133" y="81">🍪</text>
+                <text x="185" y="81">🍪</text><text x="211" y="81">🍪</text>
+              </g>
+              <g fill="none" stroke="#5a4bc4" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8">
+                <path d="M108 12 Q60 10 44 34"/><path d="M120 12 V34"/><path d="M132 12 Q180 10 196 34"/>
+              </g>
+            </svg>
+            <span class="card-name">חלוקה שווה עם המחשה 🍽️</span>
+            <span class="card-desc">קוראים סיפור, רואים את הקבוצות ומחלקים שווה בשווה</span>
+          </button>
+          <button class="game-card card-identify" type="button" data-game="2">
+            <svg class="card-art" viewBox="0 0 240 110" aria-hidden="true">
+              <g stroke="#fff" stroke-width="4">
+                <rect x="6" y="14" width="92" height="36" rx="18" fill="#ffd6e8"/>
+                <rect x="6" y="60" width="92" height="36" rx="18" fill="#fff1a8"/>
+              </g>
+              <circle cx="168" cy="52" r="46" fill="#dcf7dd" stroke="#7d62d6" stroke-width="7"/>
+              <path d="M202 85 L222 104" stroke="#7d62d6" stroke-width="11" stroke-linecap="round"/>
+              <g font-family="Rubik, Arial, sans-serif" font-weight="700" fill="#3b3561" text-anchor="middle" direction="ltr">
+                <text x="52" y="39" font-size="20">18 × 3</text>
+                <text x="52" y="85" font-size="20">18 − 3</text>
+                <text x="168" y="60" font-size="23">18 ÷ 3</text>
+              </g>
+            </svg>
+            <span class="card-name">מזהים את התרגיל 🔍</span>
+            <span class="card-desc">קוראים סיפור, בוחרים את התרגיל שמתאים לו, ואז פותרים</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= מסך המשחק (משותף לשני המשחקים) ================= -->
+    <section id="screen-game" class="screen">
+      <div id="game-panel" class="panel game-panel">
+        <header class="hud">
+          <span id="hud-name" class="hud-name"></span>
+          <span class="pill">בעיה <span id="hud-current" class="ltr" dir="ltr">1</span> מתוך <span class="ltr" dir="ltr">10</span></span>
+          <div id="star-meter" class="star-meter" role="img" aria-label="מד כוכבים"></div>
+        </header>
+
+        <div class="story-card">
+          <span id="story-emoji" class="story-emoji emoji" aria-hidden="true"></span>
+          <p id="story" class="story"></p>
+        </div>
+
+        <!-- משחק 1: אזור ההמחשה (הציור נבנה ב-script.js) -->
+        <div id="stage" class="stage" dir="ltr" aria-hidden="true"></div>
+
+        <div class="answer-area">
+          <!-- משחק 2: התרגיל שנבחר, סוג החילוק והשאלה -->
+          <div class="step-box">
+            <div id="solved-row" class="solved-row">
+              <span id="chosen-exercise" class="chosen-exercise ltr" dir="ltr"></span>
+              <span id="kind-tag" class="kind-tag"></span>
+            </div>
+            <p id="question" class="question"></p>
+          </div>
+          <div id="options" class="options"></div>
+        </div>
+
+        <div id="message-box" class="message-box">
+          <p id="message" class="message" aria-live="polite"></p>
+          <button id="btn-next" class="btn btn-green btn-next" type="button" hidden>לשאלה הבאה</button>
+        </div>
+
+        <footer class="tools">
+          <button id="btn-visual" class="btn btn-purple btn-small" type="button">👀 הצג המחשה</button>
+          <button id="btn-hint" class="btn btn-orange btn-small" type="button">💡 רמז</button>
+          <button class="btn btn-blue btn-small js-to-select" type="button">חזרה לבחירת משחק</button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ================= מסך סיכום ================= -->
+    <section id="screen-summary" class="screen">
+      <div class="panel summary-panel">
+        <h2 id="sum-title" class="sum-title"></h2>
+        <div id="sum-stars" class="star-meter sum-stars" role="img"></div>
+        <p class="sum-line">פתרת בלי טעויות <span id="sum-gold" class="ltr" dir="ltr">0</span> מתוך <span class="ltr" dir="ltr">10</span> בעיות</p>
+        <ul id="sum-list" class="sum-list"></ul>
+        <div id="sum-kinds" class="sum-kinds">
+          <div class="kind-card kind-sharing">
+            <strong>🧺 חלוקה לקבוצות שוות</strong>
+            <span><span class="ltr" dir="ltr">18</span> עוגיות ב־<span class="ltr" dir="ltr">3</span> צלחות. כמה עוגיות בכל צלחת?</span>
+            <span><span class="ltr eq" dir="ltr">18 ÷ 3 = 6</span> עוגיות בכל צלחת</span>
+          </div>
+          <div class="kind-card kind-grouping">
+            <strong>📦 חלוקה לפי כמות</strong>
+            <span><span class="ltr" dir="ltr">18</span> ילדים בקבוצות של <span class="ltr" dir="ltr">3</span>. כמה קבוצות יהיו?</span>
+            <span><span class="ltr eq" dir="ltr">18 ÷ 3 = 6</span> קבוצות</span>
+          </div>
+        </div>
+        <div class="sum-buttons">
+          <button id="btn-again" class="btn btn-green" type="button">שחק שוב</button>
+          <button class="btn btn-blue js-to-select" type="button">חזרה לבחירת משחק</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- נטען בתגיות רגילות (בלי fetch ובלי modules) כדי שהמשחק ייפתח ישירות מהקובץ -->
+  <script src="problems.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

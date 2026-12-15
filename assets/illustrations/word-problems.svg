@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+<defs>
+  <filter id="r" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="11" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.05" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+  <filter id="t" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="2" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<style>
+  .o{stroke:#5B4636;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+  .l{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  text{font-family:'Varela Round','Arial Rounded MT Bold',Arial,sans-serif;font-weight:700;fill:#4A3B5C;text-anchor:middle}
+  .he{font-family:'Noto Sans Hebrew','Arial Hebrew',Arial,sans-serif}
+  .en{font-family:Andika,'Century Gothic','Comic Sans MS',Arial,sans-serif}
+</style>
+<g filter="url(#r)"><path class="o" fill="#B5DFA0" d="M7.0 162 C47.68 143 74.8 138 120 139 S192.32 143 233.0 162 Z"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M47 150 l-2 -6 M51 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M73 150 l-2 -6 M77 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M99 150 l-2 -6 M103 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M125 150 l-2 -6 M129 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M151 150 l-2 -6 M155 150 l1 -7"/><path class="l" stroke="#7DBA68" stroke-width="2" d="M177 150 l-2 -6 M181 150 l1 -7"/><path class="l" d="M24 150 Q26.0 142.5 24 135.0" stroke="#7DBA68" stroke-width="2.2"/><ellipse cx="28.0" cy="145.0" rx="3.6" ry="1.8" fill="#7DBA68" transform="rotate(-30 28.0 145.0)"/><circle cx="24.0" cy="130.6" r="3.6" fill="#F7B8CF" stroke="#5B4636" stroke-width="1.2"/><circle cx="28.2" cy="133.6" r="3.6" fill="#F7B8CF" stroke="#5B4636" stroke-width="1.2"/><circle cx="26.6" cy="138.6" r="3.6" fill="#F7B8CF" stroke="#5B4636" stroke-width="1.2"/><circle cx="21.4" cy="138.6" r="3.6" fill="#F7B8CF" stroke="#5B4636" stroke-width="1.2"/><circle cx="19.8" cy="133.6" r="3.6" fill="#F7B8CF" stroke="#5B4636" stroke-width="1.2"/><circle cx="24" cy="135.0" r="2.6" fill="#F6C945" stroke="#5B4636" stroke-width="1"/><path class="l" d="M216 150 Q218.0 142.5 216 135.0" stroke="#7DBA68" stroke-width="2.2"/><ellipse cx="220.0" cy="145.0" rx="3.6" ry="1.8" fill="#7DBA68" transform="rotate(-30 220.0 145.0)"/><circle cx="216.0" cy="130.6" r="3.6" fill="#A9D3F2" stroke="#5B4636" stroke-width="1.2"/><circle cx="220.2" cy="133.6" r="3.6" fill="#A9D3F2" stroke="#5B4636" stroke-width="1.2"/><circle cx="218.6" cy="138.6" r="3.6" fill="#A9D3F2" stroke="#5B4636" stroke-width="1.2"/><circle cx="213.4" cy="138.6" r="3.6" fill="#A9D3F2" stroke="#5B4636" stroke-width="1.2"/><circle cx="211.8" cy="133.6" r="3.6" fill="#A9D3F2" stroke="#5B4636" stroke-width="1.2"/><circle cx="216" cy="135.0" r="2.6" fill="#F6C945" stroke="#5B4636" stroke-width="1"/></g>
+<g filter="url(#r)">
+  <rect class="o" x="62" y="14" width="116" height="50" rx="12" fill="#FFFDF5"/>
+  <path class="l" stroke="#CDBDEB" stroke-width="3.4" d="M112 28 H164 M124 40 H164 M134 52 H164"/>
+  <path class="o" stroke-width="2" d="M35 88 q1 -5 4 -7" fill="none"/>
+  <path class="o" fill="#F3A29B" d="M35 88 C30 84 24 88 25 95 C26 102 31 105 35 102 C39 105 44 102 45 95 C46 88 40 84 35 88 Z"/>
+  <path class="o" stroke-width="2" d="M57 88 q1 -5 4 -7" fill="none"/>
+  <path class="o" fill="#F3A29B" d="M57 88 C52 84 46 88 47 95 C48 102 53 105 57 102 C61 105 66 102 67 95 C68 88 62 84 57 88 Z"/>
+  <path class="o" fill="#F8C08A" d="M17 102 H75 L68 134 Q46 139 24 134 Z"/>
+  <path class="l" stroke="#C98645" stroke-width="2" d="M21 113 H71 M23 124 H69"/>
+  <path class="o" stroke-width="2" d="M109 88 q1 -5 4 -7" fill="none"/>
+  <path class="o" fill="#FBE38E" d="M109 88 C104 84 98 88 99 95 C100 102 105 105 109 102 C113 105 118 102 119 95 C120 88 114 84 109 88 Z"/>
+  <path class="o" stroke-width="2" d="M131 88 q1 -5 4 -7" fill="none"/>
+  <path class="o" fill="#FBE38E" d="M131 88 C126 84 120 88 121 95 C122 102 127 105 131 102 C135 105 140 102 141 95 C142 88 136 84 131 88 Z"/>
+  <path class="o" fill="#F8C08A" d="M91 102 H149 L142 134 Q120 139 98 134 Z"/>
+  <path class="l" stroke="#C98645" stroke-width="2" d="M95 113 H145 M97 124 H143"/>
+  <path class="o" stroke-width="2" d="M183 88 q1 -5 4 -7" fill="none"/>
+  <path class="o" fill="#B9E0A5" d="M183 88 C178 84 172 88 173 95 C174 102 179 105 183 102 C187 105 192 102 193 95 C194 88 188 84 183 88 Z"/>
+  <path class="o" stroke-width="2" d="M205 88 q1 -5 4 -7" fill="none"/>
+  <path class="o" fill="#B9E0A5" d="M205 88 C200 84 194 88 195 95 C196 102 201 105 205 102 C209 105 214 102 215 95 C216 88 210 84 205 88 Z"/>
+  <path class="o" fill="#F8C08A" d="M165 102 H223 L216 134 Q194 139 172 134 Z"/>
+  <path class="l" stroke="#C98645" stroke-width="2" d="M169 113 H219 M171 124 H217"/>
+</g>
+<g filter="url(#t)">
+  <text x="88" y="50" font-size="34">÷</text>
+</g>
+</svg>
